@@ -3,7 +3,7 @@
   "info": {
     "displayName": "SubpageHeader",
     "icon": "picture",
-    "description": "Page header for subpages and meta pages: image, label, headline, subline, copy, badge, call to action and background color"
+    "description": "Header for subpages: image, optional label, headline, plain text subline and background color"
   },
   "options": {},
   "attributes": {
@@ -23,17 +23,6 @@
     },
     "subline": {
       "type": "text"
-    },
-    "copy": {
-      "type": "text"
-    },
-    "badge": {
-      "type": "string"
-    },
-    "callToAction": {
-      "type": "component",
-      "component": "single-type-blocks.call-to-action",
-      "repeatable": false
     },
     "backgroundColor": {
       "type": "relation",

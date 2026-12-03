@@ -306,6 +306,29 @@ export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
   };
 }
 
+export interface SingleTypeBlocksMetaPageHeader extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_meta_page_headers';
+  info: {
+    description: 'Header for meta pages: image, label, headline, subline, copy, badge, call to action and background color';
+    displayName: 'MetaPageHeader';
+    icon: 'picture';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    badge: Schema.Attribute.String;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    copy: Schema.Attribute.Text;
+    headline: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageDescription: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    subline: Schema.Attribute.Text;
+  };
+}
+
 export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_page_headers';
   info: {
@@ -325,18 +348,12 @@ export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
 export interface SingleTypeBlocksSubpageHeader extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_subpage_headers';
   info: {
-    description: 'Page header for subpages and meta pages: image, label, headline, subline, copy, badge, call to action and background color';
+    description: 'Header for subpages: image, optional label, headline, plain text subline and background color';
     displayName: 'SubpageHeader';
     icon: 'picture';
   };
   attributes: {
     backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
-    badge: Schema.Attribute.String;
-    callToAction: Schema.Attribute.Component<
-      'single-type-blocks.call-to-action',
-      false
-    >;
-    copy: Schema.Attribute.Text;
     headline: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageDescription: Schema.Attribute.String;
@@ -383,6 +400,7 @@ declare module '@strapi/strapi' {
       'single-type-blocks.call-to-action': SingleTypeBlocksCallToAction;
       'single-type-blocks.collapsible-section': SingleTypeBlocksCollapsibleSection;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
+      'single-type-blocks.meta-page-header': SingleTypeBlocksMetaPageHeader;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;
       'single-type-blocks.subpage-header': SingleTypeBlocksSubpageHeader;
       'single-type-blocks.text-section': SingleTypeBlocksTextSection;

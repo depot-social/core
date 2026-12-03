@@ -894,7 +894,7 @@ export interface ApiMetaPageMetaPage extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     header: Schema.Attribute.Component<
-      'single-type-blocks.subpage-header',
+      'single-type-blocks.meta-page-header',
       false
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1348,6 +1348,10 @@ export interface PluginEmailsEmailTemplate extends Struct.SingleTypeSchema {
     berlinBookingBody: Schema.Attribute.Text;
     berlinBookingTitle: Schema.Attribute.String;
     berlinBookingTitleCopy: Schema.Attribute.String;
+    bookingCancelledBody: Schema.Attribute.Text;
+    bookingCancelledTitle: Schema.Attribute.String;
+    bookingConfirmedBody: Schema.Attribute.Text;
+    bookingConfirmedTitle: Schema.Attribute.String;
     bookingRequestBody: Schema.Attribute.Text;
     bookingRequestTitle: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;

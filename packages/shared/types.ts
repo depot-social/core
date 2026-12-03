@@ -664,9 +664,6 @@ export interface SubpageHeader {
   label?: string | null;
   headline?: string | null;
   subline?: string | null;
-  copy?: string | null;
-  badge?: string | null;
-  callToAction?: SubpageCallToAction | null;
   backgroundColor?: Color | null;
 }
 
@@ -750,11 +747,25 @@ export type MetaPageIcon =
   | 'key'
   | 'users';
 
+export interface MetaPageHeader {
+  id: number;
+  image?: UploadedImage | null;
+  /** Shown below the image and used as alt text fallback */
+  imageDescription?: string | null;
+  label?: string | null;
+  headline?: string | null;
+  subline?: string | null;
+  copy?: string | null;
+  badge?: string | null;
+  callToAction?: SubpageCallToAction | null;
+  backgroundColor?: Color | null;
+}
+
 export interface MetaPage extends StrapiBaseEntity {
   title: string;
   slug: string;
   icon?: MetaPageIcon | null;
-  header?: SubpageHeader | null;
+  header?: MetaPageHeader | null;
   sections?: SubpageSection[];
   publishedAt: string;
   locale: string;

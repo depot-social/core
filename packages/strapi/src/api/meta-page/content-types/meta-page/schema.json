@@ -59,7 +59,7 @@
     },
     "header": {
       "type": "component",
-      "component": "single-type-blocks.subpage-header",
+      "component": "single-type-blocks.meta-page-header",
       "repeatable": false,
       "pluginOptions": {
         "i18n": {

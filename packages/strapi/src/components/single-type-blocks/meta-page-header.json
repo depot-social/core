@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_single_type_blocks_meta_page_headers",
+  "info": {
+    "displayName": "MetaPageHeader",
+    "icon": "picture",
+    "description": "Header for meta pages: image, label, headline, subline, copy, badge, call to action and background color"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageDescription": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "subline": {
+      "type": "text"
+    },
+    "copy": {
+      "type": "text"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "callToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    },
+    "backgroundColor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
+    }
+  }
+}
