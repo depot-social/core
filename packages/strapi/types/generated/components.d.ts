@@ -282,24 +282,8 @@ export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
 export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_page_headers';
   info: {
-    description: 'Editable page header: headline, rich text subline, illustration and background color';
+    description: 'Page header: image, optional label, headline, markdown subline and background color';
     displayName: 'PageHeader';
-    icon: 'picture';
-  };
-  attributes: {
-    backgroundColor: Schema.Attribute.String;
-    headline: Schema.Attribute.Text & Schema.Attribute.Required;
-    image: Schema.Attribute.Media<'images'>;
-    imageLinkUrl: Schema.Attribute.String;
-    subline: Schema.Attribute.RichText;
-  };
-}
-
-export interface SingleTypeBlocksSubpageHeader extends Struct.ComponentSchema {
-  collectionName: 'components_single_type_blocks_subpage_headers';
-  info: {
-    description: 'Header for subpages: image, optional label, headline, plain text subline and background color';
-    displayName: 'SubpageHeader';
     icon: 'picture';
   };
   attributes: {
@@ -307,8 +291,9 @@ export interface SingleTypeBlocksSubpageHeader extends Struct.ComponentSchema {
     headline: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageDescription: Schema.Attribute.String;
+    imageLinkUrl: Schema.Attribute.String;
     label: Schema.Attribute.String;
-    subline: Schema.Attribute.Text;
+    subline: Schema.Attribute.RichText;
   };
 }
 
@@ -349,7 +334,6 @@ declare module '@strapi/strapi' {
       'single-type-blocks.call-to-action': SingleTypeBlocksCallToAction;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;
-      'single-type-blocks.subpage-header': SingleTypeBlocksSubpageHeader;
       'single-type-blocks.text-section': SingleTypeBlocksTextSection;
     }
   }

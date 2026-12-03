@@ -1,5 +1,8 @@
 <template>
-  <BerlinSubpageContent v-if="subpage" :subpage="subpage" />
+  <BerlinEditorialPageContent
+    v-if="editorialPage"
+    :editorial-page="editorialPage"
+  />
 
   <div v-else-if="page" class="container mx-auto px-4 py-10">
     <h1 class="text-3xl font-bold mb-6">{{ page.headline }}</h1>
@@ -8,15 +11,15 @@
 </template>
 
 <script setup lang="ts">
-import type { SingleTypePage, Subpage } from '@depot/shared';
+import type { SingleTypePage, EditorialPage } from '@depot/shared';
 import { marked } from 'marked';
 import { PAGE_NOT_FOUND } from '~/base/utils/errors';
 
 /**
- * Root level slug: renders a Subpage from Strapi, falls back to a plain Page.
+ * Root level slug: renders an EditorialPage from Strapi, falls back to a plain Page.
  */
 definePageMeta({
-  // Subpages bring their own FAQ section, hide the layout FAQ
+  // Editorial pages bring their own FAQ section, hide the layout FAQ
   layoutFaq: false,
 });
 
@@ -30,7 +33,7 @@ if (!slug) {
 const { find } = useStrapi();
 
 const { data } = await useAsyncData(`slug-${slug}`, async () => {
-  const subpageResponse = await find<Subpage>('subpages', {
+  const editorialPageResponse = await find<EditorialPage>('editorial-pages', {
     filters: { slug: { $eq: slug } },
     populate: {
       header: { populate: ['image', 'backgroundColor'] },
@@ -44,8 +47,10 @@ const { data } = await useAsyncData(`slug-${slug}`, async () => {
     },
   }).catch(() => null);
 
-  const subpage = (subpageResponse?.data as Subpage[] | undefined)?.[0];
-  if (subpage) return { subpage, page: null };
+  const editorialPage = (
+    editorialPageResponse?.data as EditorialPage[] | undefined
+  )?.[0];
+  if (editorialPage) return { editorialPage, page: null };
 
   const pageResponse = await find<SingleTypePage>('pages', {
     filters: { slug: { $eq: slug } },
@@ -53,20 +58,20 @@ const { data } = await useAsyncData(`slug-${slug}`, async () => {
   });
 
   const page = (pageResponse.data as SingleTypePage[])[0] ?? null;
-  return { subpage: null, page };
+  return { editorialPage: null, page };
 });
 
-const subpage = computed(() => data.value?.subpage ?? null);
+const editorialPage = computed(() => data.value?.editorialPage ?? null);
 const page = computed(() => data.value?.page ?? null);
 
-if (!subpage.value && !page.value) {
+if (!editorialPage.value && !page.value) {
   throw createError({ statusCode: 404, statusMessage: PAGE_NOT_FOUND });
 }
 
-if (subpage.value) {
+if (editorialPage.value) {
   useSeo({
-    seo: subpage.value.seo,
-    headline: subpage.value.header?.headline ?? subpage.value.title,
+    seo: editorialPage.value.seo,
+    headline: editorialPage.value.header?.headline ?? editorialPage.value.title,
   });
 } else if (page.value) {
   useSeo(page.value);

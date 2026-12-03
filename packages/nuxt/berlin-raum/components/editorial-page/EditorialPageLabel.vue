@@ -1,5 +1,5 @@
 <template>
-  <p class="subpage-label">
+  <p class="editorial-page-label">
     <slot />
   </p>
 </template>

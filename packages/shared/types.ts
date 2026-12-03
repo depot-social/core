@@ -604,14 +604,6 @@ interface AccordionAccordion {
   accordionItems: AccordionItem[];
 }
 
-export interface PageHeader {
-  headline: string;
-  subline?: string | null;
-  image?: UploadedImage | null;
-  imageLinkUrl?: string | null;
-  backgroundColor?: string | null;
-}
-
 export interface SingleTypeResourcesSearchPage {
   createdAt: string;
   updatedAt: string;
@@ -656,53 +648,57 @@ export interface Color extends StrapiBaseEntity {
   hex: string;
 }
 
-export interface SubpageHeader {
+export interface PageHeader {
   id: number;
   image?: UploadedImage | null;
   /** Shown below the image and used as alt text fallback */
   imageDescription?: string | null;
+  imageLinkUrl?: string | null;
   label?: string | null;
   headline?: string | null;
+  /** Markdown */
   subline?: string | null;
   backgroundColor?: Color | null;
 }
 
-export interface SubpageCallToAction {
+export interface EditorialPageCallToAction {
   id: number;
   text: string;
   url: string;
   hint?: string | null;
 }
 
-export enum SubpageSectionComponent {
+export enum EditorialPageSectionComponent {
   TEXT_SECTION = 'single-type-blocks.text-section',
   FAQS = 'single-type-blocks.faqs',
 }
 
-export interface SubpageTextSection {
-  __component: SubpageSectionComponent.TEXT_SECTION;
+export interface EditorialPageTextSection {
+  __component: EditorialPageSectionComponent.TEXT_SECTION;
   id: number;
   label?: string | null;
   headline?: string | null;
   content?: string | null;
-  callToAction?: SubpageCallToAction | null;
+  callToAction?: EditorialPageCallToAction | null;
 }
 
-export interface SubpageFaqsSection {
-  __component: SubpageSectionComponent.FAQS;
+export interface EditorialPageFaqsSection {
+  __component: EditorialPageSectionComponent.FAQS;
   id: number;
   label?: string | null;
   headline?: string | null;
   faqs?: FAQ[];
 }
 
-export type SubpageSection = SubpageTextSection | SubpageFaqsSection;
+export type EditorialPageSection =
+  | EditorialPageTextSection
+  | EditorialPageFaqsSection;
 
-export interface Subpage extends StrapiBaseEntity {
+export interface EditorialPage extends StrapiBaseEntity {
   title: string;
   slug: string;
-  header?: SubpageHeader | null;
-  sections?: SubpageSection[];
+  header?: PageHeader | null;
+  sections?: EditorialPageSection[];
   publishedAt: string;
   locale: string;
   seo?: StrapiSEO;

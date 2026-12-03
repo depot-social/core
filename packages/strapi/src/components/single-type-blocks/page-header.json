@@ -3,30 +3,34 @@
   "info": {
     "displayName": "PageHeader",
     "icon": "picture",
-    "description": "Editable page header: headline, rich text subline, illustration and background color"
+    "description": "Page header: image, optional label, headline, markdown subline and background color"
   },
   "options": {},
   "attributes": {
-    "headline": {
-      "type": "text",
-      "required": true
-    },
-    "subline": {
-      "type": "richtext"
-    },
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": [
-        "images"
-      ]
+      "allowedTypes": ["images"]
+    },
+    "imageDescription": {
+      "type": "string"
     },
     "imageLinkUrl": {
       "type": "string"
     },
+    "label": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "subline": {
+      "type": "richtext"
+    },
     "backgroundColor": {
-      "type": "string",
-      "regex": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
     }
   }
 }

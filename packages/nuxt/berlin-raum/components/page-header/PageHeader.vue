@@ -70,7 +70,7 @@ const headline = computed(
 );
 
 const backgroundColor = computed(
-  () => props.header?.backgroundColor || undefined
+  () => props.header?.backgroundColor?.hex || undefined
 );
 
 const sublineHtml = computed(() =>

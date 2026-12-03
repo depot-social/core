@@ -1,11 +1,11 @@
 {
   "kind": "collectionType",
-  "collectionName": "subpages",
+  "collectionName": "editorial_pages",
   "info": {
-    "singularName": "subpage",
-    "pluralName": "subpages",
-    "displayName": "Subpage",
-    "description": "Subpage: header with image, text sections and FAQs"
+    "singularName": "editorial-page",
+    "pluralName": "editorial-pages",
+    "displayName": "Editorial Page",
+    "description": "Editorial page: header with image, text sections and FAQs"
   },
   "options": {
     "draftAndPublish": true
@@ -37,7 +37,7 @@
     },
     "header": {
       "type": "component",
-      "component": "single-type-blocks.subpage-header",
+      "component": "single-type-blocks.page-header",
       "repeatable": false,
       "pluginOptions": {
         "i18n": {
