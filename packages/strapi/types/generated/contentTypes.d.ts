@@ -765,7 +765,7 @@ export interface ApiEditorialPageEditorialPage
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     header: Schema.Attribute.Component<
-      'single-type-blocks.page-header',
+      'single-type-blocks.editorial-page-header',
       false
     > &
       Schema.Attribute.SetPluginOptions<{

@@ -604,6 +604,15 @@ interface AccordionAccordion {
   accordionItems: AccordionItem[];
 }
 
+export interface PageHeader {
+  headline: string;
+  /** Markdown */
+  subline?: string | null;
+  image?: UploadedImage | null;
+  imageLinkUrl?: string | null;
+  backgroundColor?: Color | null;
+}
+
 export interface SingleTypeResourcesSearchPage {
   createdAt: string;
   updatedAt: string;
@@ -648,12 +657,11 @@ export interface Color extends StrapiBaseEntity {
   hex: string;
 }
 
-export interface PageHeader {
+export interface EditorialPageHeader {
   id: number;
   image?: UploadedImage | null;
   /** Shown below the image and used as alt text fallback */
   imageDescription?: string | null;
-  imageLinkUrl?: string | null;
   label?: string | null;
   headline?: string | null;
   /** Markdown */
@@ -697,7 +705,7 @@ export type EditorialPageSection =
 export interface EditorialPage extends StrapiBaseEntity {
   title: string;
   slug: string;
-  header?: PageHeader | null;
+  header?: EditorialPageHeader | null;
   sections?: EditorialPageSection[];
   publishedAt: string;
   locale: string;

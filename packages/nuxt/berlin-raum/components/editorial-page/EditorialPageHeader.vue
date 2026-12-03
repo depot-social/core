@@ -40,11 +40,11 @@
 </template>
 
 <script setup lang="ts">
-import type { PageHeader } from '@depot/shared';
+import type { EditorialPageHeader } from '@depot/shared';
 import { marked } from 'marked';
 
 const props = defineProps<{
-  header: PageHeader;
+  header: EditorialPageHeader;
 }>();
 
 const sublineHtml = computed(() =>

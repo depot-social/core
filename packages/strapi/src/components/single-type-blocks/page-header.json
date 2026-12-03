@@ -3,29 +3,26 @@
   "info": {
     "displayName": "PageHeader",
     "icon": "picture",
-    "description": "Page header: image, optional label, headline, markdown subline and background color"
+    "description": "Editable page header: headline, rich text subline, illustration and background color"
   },
   "options": {},
   "attributes": {
-    "image": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": ["images"]
-    },
-    "imageDescription": {
-      "type": "string"
-    },
-    "imageLinkUrl": {
-      "type": "string"
-    },
-    "label": {
-      "type": "string"
-    },
     "headline": {
-      "type": "text"
+      "type": "text",
+      "required": true
     },
     "subline": {
       "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageLinkUrl": {
+      "type": "string"
     },
     "backgroundColor": {
       "type": "relation",

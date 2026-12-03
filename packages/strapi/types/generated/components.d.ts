@@ -265,6 +265,24 @@ export interface SingleTypeBlocksCallToAction extends Struct.ComponentSchema {
   };
 }
 
+export interface SingleTypeBlocksEditorialPageHeader
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_editorial_page_headers';
+  info: {
+    description: 'Header for editorial pages: image, optional label, headline, markdown subline and background color';
+    displayName: 'EditorialPageHeader';
+    icon: 'picture';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    headline: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageDescription: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    subline: Schema.Attribute.RichText;
+  };
+}
+
 export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_faqs';
   info: {
@@ -282,17 +300,15 @@ export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
 export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_page_headers';
   info: {
-    description: 'Page header: image, optional label, headline, markdown subline and background color';
+    description: 'Editable page header: headline, rich text subline, illustration and background color';
     displayName: 'PageHeader';
     icon: 'picture';
   };
   attributes: {
     backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
-    headline: Schema.Attribute.Text;
+    headline: Schema.Attribute.Text & Schema.Attribute.Required;
     image: Schema.Attribute.Media<'images'>;
-    imageDescription: Schema.Attribute.String;
     imageLinkUrl: Schema.Attribute.String;
-    label: Schema.Attribute.String;
     subline: Schema.Attribute.RichText;
   };
 }
@@ -332,6 +348,7 @@ declare module '@strapi/strapi' {
       'single-type-blocks.accordion': SingleTypeBlocksAccordion;
       'single-type-blocks.accordion-block': SingleTypeBlocksAccordionBlock;
       'single-type-blocks.call-to-action': SingleTypeBlocksCallToAction;
+      'single-type-blocks.editorial-page-header': SingleTypeBlocksEditorialPageHeader;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;
       'single-type-blocks.text-section': SingleTypeBlocksTextSection;

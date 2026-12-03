@@ -37,7 +37,7 @@
     },
     "header": {
       "type": "component",
-      "component": "single-type-blocks.page-header",
+      "component": "single-type-blocks.editorial-page-header",
       "repeatable": false,
       "pluginOptions": {
         "i18n": {
