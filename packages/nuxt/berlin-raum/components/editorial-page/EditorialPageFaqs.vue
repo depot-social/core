@@ -1,13 +1,16 @@
 <template>
   <!-- id="faq" is the target of the "FAQ" link in the header -->
-  <BerlinSubpageContainer id="faq">
+  <BerlinEditorialPageContainer id="faq">
     <USeparator :ui="{ border: 'border-black' }" class="mb-6 md:mb-8" />
 
-    <BerlinSubpageLabel v-if="section.label">
+    <BerlinEditorialPageLabel v-if="section.label">
       {{ section.label }}
-    </BerlinSubpageLabel>
+    </BerlinEditorialPageLabel>
 
-    <h2 v-if="section.headline" class="subpage-headline whitespace-pre-line">
+    <h2
+      v-if="section.headline"
+      class="editorial-page-headline whitespace-pre-line"
+    >
       {{ section.headline }}
     </h2>
 
@@ -17,25 +20,26 @@
       :ui="{
         root: 'border-t border-black mt-6 md:mt-10',
         item: 'border-b border-black last:border-b',
-        trigger: 'py-4 md:py-5 text-base md:text-[20px] font-semibold leading-snug cursor-pointer',
+        trigger:
+          'py-4 md:py-5 text-base md:text-[20px] font-semibold leading-snug cursor-pointer',
         trailingIcon: 'size-6 text-black',
         body: 'pb-6',
       }"
     >
       <template #body="{ item }">
-        <div class="subpage-richtext" v-html="item.content" />
+        <div class="editorial-page-richtext" v-html="item.content" />
       </template>
     </UAccordion>
-  </BerlinSubpageContainer>
+  </BerlinEditorialPageContainer>
 </template>
 
 <script setup lang="ts">
-import type { SubpageFaqsSection } from '@depot/shared';
+import type { EditorialPageFaqsSection } from '@depot/shared';
 import type { AccordionItem } from '@nuxt/ui';
 import { marked } from 'marked';
 
 const props = defineProps<{
-  section: SubpageFaqsSection;
+  section: EditorialPageFaqsSection;
 }>();
 
 const items = computed<AccordionItem[]>(

@@ -1,4 +1,4 @@
-import type { Resource, SingleTypePage, Subpage } from '@depot/shared';
+import type { Resource, SingleTypePage, EditorialPage } from '@depot/shared';
 
 const resourceBasePath = '/ressourcen';
 
@@ -78,13 +78,14 @@ export default defineNuxtConfig({
         ctx.routes.add(`/${page.slug}`);
       }
 
-      // Add subpages
-      const { data: subpageData } = await fetch(
-        `${process.env.PUBLIC_STRAPI_URL}/api/subpages`
+      // Add editorial pages
+      const { data: editorialPageData } = await fetch(
+        `${process.env.PUBLIC_STRAPI_URL}/api/editorial-pages`
       ).then((res) => res.json());
 
-      for (const subpage of (subpageData ?? []) as Subpage[]) {
-        ctx.routes.add(`/${subpage.slug}`);
+      for (const editorialPage of (editorialPageData ??
+        []) as EditorialPage[]) {
+        ctx.routes.add(`/${editorialPage.slug}`);
       }
 
       // Add resource pages

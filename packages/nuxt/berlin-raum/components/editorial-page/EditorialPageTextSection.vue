@@ -1,18 +1,21 @@
 <template>
-  <BerlinSubpageContainer>
+  <BerlinEditorialPageContainer>
     <USeparator :ui="{ border: 'border-black' }" class="mb-6 md:mb-8" />
 
-    <BerlinSubpageLabel v-if="section.label">
+    <BerlinEditorialPageLabel v-if="section.label">
       {{ section.label }}
-    </BerlinSubpageLabel>
+    </BerlinEditorialPageLabel>
 
-    <h2 v-if="section.headline" class="subpage-headline whitespace-pre-line">
+    <h2
+      v-if="section.headline"
+      class="editorial-page-headline whitespace-pre-line"
+    >
       {{ section.headline }}
     </h2>
 
     <div
       v-if="contentHtml"
-      class="subpage-richtext mt-6 md:mt-10"
+      class="editorial-page-richtext mt-6 md:mt-10"
       v-html="contentHtml"
     />
 
@@ -26,19 +29,19 @@
         {{ section.callToAction.text }}
       </BaseButton>
 
-      <p v-if="section.callToAction.hint" class="subpage-caption mt-3">
+      <p v-if="section.callToAction.hint" class="editorial-page-caption mt-3">
         {{ section.callToAction.hint }}
       </p>
     </div>
-  </BerlinSubpageContainer>
+  </BerlinEditorialPageContainer>
 </template>
 
 <script setup lang="ts">
-import type { SubpageTextSection } from '@depot/shared';
+import type { EditorialPageTextSection } from '@depot/shared';
 import { marked } from 'marked';
 
 const props = defineProps<{
-  section: SubpageTextSection;
+  section: EditorialPageTextSection;
 }>();
 
 const contentHtml = computed(() =>

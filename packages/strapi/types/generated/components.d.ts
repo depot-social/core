@@ -291,6 +291,24 @@ export interface SingleTypeBlocksCollapsibleSection
   };
 }
 
+export interface SingleTypeBlocksEditorialPageHeader
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_editorial_page_headers';
+  info: {
+    description: 'Header for editorial pages: image, optional label, headline, markdown subline and background color';
+    displayName: 'EditorialPageHeader';
+    icon: 'picture';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    headline: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageDescription: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    subline: Schema.Attribute.RichText;
+  };
+}
+
 export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_faqs';
   info: {
@@ -306,7 +324,8 @@ export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
   };
 }
 
-export interface SingleTypeBlocksMetaPageHeader extends Struct.ComponentSchema {
+export interface SingleTypeBlocksMetaPageHeader
+  extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_meta_page_headers';
   info: {
     description: 'Header for meta pages: image, label, headline, subline, copy, badge, call to action and background color';
@@ -337,28 +356,11 @@ export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
     icon: 'picture';
   };
   attributes: {
-    backgroundColor: Schema.Attribute.String;
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
     headline: Schema.Attribute.Text & Schema.Attribute.Required;
     image: Schema.Attribute.Media<'images'>;
     imageLinkUrl: Schema.Attribute.String;
     subline: Schema.Attribute.RichText;
-  };
-}
-
-export interface SingleTypeBlocksSubpageHeader extends Struct.ComponentSchema {
-  collectionName: 'components_single_type_blocks_subpage_headers';
-  info: {
-    description: 'Header for subpages: image, optional label, headline, plain text subline and background color';
-    displayName: 'SubpageHeader';
-    icon: 'picture';
-  };
-  attributes: {
-    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
-    headline: Schema.Attribute.Text;
-    image: Schema.Attribute.Media<'images'>;
-    imageDescription: Schema.Attribute.String;
-    label: Schema.Attribute.String;
-    subline: Schema.Attribute.Text;
   };
 }
 
@@ -399,10 +401,10 @@ declare module '@strapi/strapi' {
       'single-type-blocks.accordion-block': SingleTypeBlocksAccordionBlock;
       'single-type-blocks.call-to-action': SingleTypeBlocksCallToAction;
       'single-type-blocks.collapsible-section': SingleTypeBlocksCollapsibleSection;
+      'single-type-blocks.editorial-page-header': SingleTypeBlocksEditorialPageHeader;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
       'single-type-blocks.meta-page-header': SingleTypeBlocksMetaPageHeader;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;
-      'single-type-blocks.subpage-header': SingleTypeBlocksSubpageHeader;
       'single-type-blocks.text-section': SingleTypeBlocksTextSection;
     }
   }

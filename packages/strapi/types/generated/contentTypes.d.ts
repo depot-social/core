@@ -743,6 +743,80 @@ export interface ApiDistrictDistrict extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiEditorialPageEditorialPage
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'editorial_pages';
+  info: {
+    description: 'Editorial page: header with image, text sections and FAQs';
+    displayName: 'Editorial Page';
+    pluralName: 'editorial-pages';
+    singularName: 'editorial-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    header: Schema.Attribute.Component<
+      'single-type-blocks.editorial-page-header',
+      false
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::editorial-page.editorial-page'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.DynamicZone<
+      [
+        'single-type-blocks.text-section',
+        'single-type-blocks.faqs',
+        'single-type-blocks.collapsible-section',
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    slug: Schema.Attribute.UID<'title'> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiFaqFaq extends Struct.CollectionTypeSchema {
   collectionName: 'faqs';
   info: {
@@ -1154,79 +1228,6 @@ export interface ApiResourcesSearchPageResourcesSearchPage
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false>;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiSubpageSubpage extends Struct.CollectionTypeSchema {
-  collectionName: 'subpages';
-  info: {
-    description: 'Subpage: header with image, text sections and FAQs';
-    displayName: 'Subpage';
-    pluralName: 'subpages';
-    singularName: 'subpage';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  pluginOptions: {
-    i18n: {
-      localized: true;
-    };
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    header: Schema.Attribute.Component<
-      'single-type-blocks.subpage-header',
-      false
-    > &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
-    locale: Schema.Attribute.String;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::subpage.subpage'
-    >;
-    publishedAt: Schema.Attribute.DateTime;
-    sections: Schema.Attribute.DynamicZone<
-      [
-        'single-type-blocks.text-section',
-        'single-type-blocks.faqs',
-        'single-type-blocks.collapsible-section',
-      ]
-    > &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
-    seo: Schema.Attribute.Component<'shared.seo', false> &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
-    slug: Schema.Attribute.UID<'title'> &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
-    title: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1825,6 +1826,7 @@ declare module '@strapi/strapi' {
       'api::color.color': ApiColorColor;
       'api::conversation.conversation': ApiConversationConversation;
       'api::district.district': ApiDistrictDistrict;
+      'api::editorial-page.editorial-page': ApiEditorialPageEditorialPage;
       'api::faq.faq': ApiFaqFaq;
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::message.message': ApiMessageMessage;
@@ -1833,7 +1835,6 @@ declare module '@strapi/strapi' {
       'api::purpose.purpose': ApiPurposePurpose;
       'api::resource.resource': ApiResourceResource;
       'api::resources-search-page.resources-search-page': ApiResourcesSearchPageResourcesSearchPage;
-      'api::subpage.subpage': ApiSubpageSubpage;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::emails.email-template': PluginEmailsEmailTemplate;

@@ -1,16 +1,18 @@
 {
-  "collectionName": "components_single_type_blocks_subpage_headers",
+  "collectionName": "components_single_type_blocks_editorial_page_headers",
   "info": {
-    "displayName": "SubpageHeader",
+    "displayName": "EditorialPageHeader",
     "icon": "picture",
-    "description": "Header for subpages: image, optional label, headline, plain text subline and background color"
+    "description": "Header for editorial pages: image, optional label, headline, markdown subline and background color"
   },
   "options": {},
   "attributes": {
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "imageDescription": {
       "type": "string"
@@ -22,7 +24,7 @@
       "type": "text"
     },
     "subline": {
-      "type": "text"
+      "type": "richtext"
     },
     "backgroundColor": {
       "type": "relation",

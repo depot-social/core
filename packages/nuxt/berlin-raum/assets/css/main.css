@@ -325,29 +325,42 @@ textarea:focus,
   mask-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E%3Cpath d="M24 28H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10v2H4v20h20V16h2v10a2 2 0 0 1-2 2z"/%3E%3Cpath d="M18 2v2h6.6L16 12.6l1.4 1.4L26 5.4V12h2V2Z"/%3E%3C/svg%3E');
 }
 
-/* Subpages: typography measured from the design at ~1500px viewport */
-.subpage-caption {
+/* Editorial pages: typography measured from the design at ~1500px viewport */
+.editorial-page-caption {
   @apply text-sm md:text-[15px] font-normal leading-snug opacity-60;
 }
 
-.subpage-label {
+.editorial-page-label {
   @apply text-sm md:text-[16px] font-semibold uppercase tracking-wide leading-tight;
 }
 
-.subpage-title {
+.editorial-page-title {
   @apply text-[42px] sm:text-[62px] md:text-[96px] xl:text-[120px] font-bold tracking-tight leading-[0.95] mt-6 md:mt-10;
 }
 
-.subpage-lead {
+.editorial-page-lead {
   @apply text-lg md:text-2lg font-normal leading-relaxed mt-6 md:mt-10 max-w-3xl;
+
+  /* Subline is markdown from Strapi */
+  & p {
+    @apply text-[length:inherit] font-[inherit] leading-[inherit];
+  }
+
+  & p + p {
+    @apply mt-3;
+  }
+
+  & a {
+    @apply font-bold text-black underline underline-offset-2 hover:no-underline;
+  }
 }
 
-.subpage-headline {
+.editorial-page-headline {
   @apply text-[36px] md:text-[56px] xl:text-[72px] font-bold tracking-tight leading-[1.05] mt-6 md:mt-8 mb-0;
 }
 
-/* Rich text on subpages (markdown from Strapi) */
-.subpage-richtext {
+/* Rich text on editorial pages (markdown from Strapi) */
+.editorial-page-richtext {
   & p {
     @apply text-base md:text-[20px] font-light leading-relaxed;
   }

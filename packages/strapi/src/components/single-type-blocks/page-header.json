@@ -25,8 +25,9 @@
       "type": "string"
     },
     "backgroundColor": {
-      "type": "string",
-      "regex": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
     }
   }
 }

@@ -606,10 +606,11 @@ interface AccordionAccordion {
 
 export interface PageHeader {
   headline: string;
+  /** Markdown */
   subline?: string | null;
   image?: UploadedImage | null;
   imageLinkUrl?: string | null;
-  backgroundColor?: string | null;
+  backgroundColor?: Color | null;
 }
 
 export interface SingleTypeResourcesSearchPage {
@@ -656,13 +657,14 @@ export interface Color extends StrapiBaseEntity {
   hex: string;
 }
 
-export interface SubpageHeader {
+export interface EditorialPageHeader {
   id: number;
   image?: UploadedImage | null;
   /** Shown below the image and used as alt text fallback */
   imageDescription?: string | null;
   label?: string | null;
   headline?: string | null;
+  /** Markdown */
   subline?: string | null;
   backgroundColor?: Color | null;
 }
@@ -675,7 +677,7 @@ export type CallToActionIcon =
   | 'envelope-simple'
   | 'file-text';
 
-export interface SubpageCallToAction {
+export interface EditorialPageCallToAction {
   id: number;
   text: string;
   url: string;
@@ -683,24 +685,24 @@ export interface SubpageCallToAction {
   hint?: string | null;
 }
 
-export enum SubpageSectionComponent {
+export enum EditorialPageSectionComponent {
   TEXT_SECTION = 'single-type-blocks.text-section',
   FAQS = 'single-type-blocks.faqs',
   COLLAPSIBLE_SECTION = 'single-type-blocks.collapsible-section',
 }
 
-export interface SubpageTextSection {
-  __component: SubpageSectionComponent.TEXT_SECTION;
+export interface EditorialPageTextSection {
+  __component: EditorialPageSectionComponent.TEXT_SECTION;
   id: number;
   label?: string | null;
   headline?: string | null;
   intro?: string | null;
   content?: string | null;
-  callToAction?: SubpageCallToAction | null;
+  callToAction?: EditorialPageCallToAction | null;
 }
 
-export interface SubpageFaqsSection {
-  __component: SubpageSectionComponent.FAQS;
+export interface EditorialPageFaqsSection {
+  __component: EditorialPageSectionComponent.FAQS;
   id: number;
   label?: string | null;
   headline?: string | null;
@@ -708,8 +710,8 @@ export interface SubpageFaqsSection {
   backgroundColor?: Color | null;
 }
 
-export interface SubpageCollapsibleSection {
-  __component: SubpageSectionComponent.COLLAPSIBLE_SECTION;
+export interface EditorialPageCollapsibleSection {
+  __component: EditorialPageSectionComponent.COLLAPSIBLE_SECTION;
   id: number;
   title: string;
   content?: string | null;
@@ -717,16 +719,16 @@ export interface SubpageCollapsibleSection {
   defaultOpen?: boolean | null;
 }
 
-export type SubpageSection =
-  | SubpageTextSection
-  | SubpageFaqsSection
-  | SubpageCollapsibleSection;
+export type EditorialPageSection =
+  | EditorialPageTextSection
+  | EditorialPageFaqsSection
+  | EditorialPageCollapsibleSection;
 
-export interface Subpage extends StrapiBaseEntity {
+export interface EditorialPage extends StrapiBaseEntity {
   title: string;
   slug: string;
-  header?: SubpageHeader | null;
-  sections?: SubpageSection[];
+  header?: EditorialPageHeader | null;
+  sections?: EditorialPageSection[];
   publishedAt: string;
   locale: string;
   seo?: StrapiSEO;
@@ -757,7 +759,7 @@ export interface MetaPageHeader {
   subline?: string | null;
   copy?: string | null;
   badge?: string | null;
-  callToAction?: SubpageCallToAction | null;
+  callToAction?: EditorialPageCallToAction | null;
   backgroundColor?: Color | null;
 }
 
@@ -766,7 +768,7 @@ export interface MetaPage extends StrapiBaseEntity {
   slug: string;
   icon?: MetaPageIcon | null;
   header?: MetaPageHeader | null;
-  sections?: SubpageSection[];
+  sections?: EditorialPageSection[];
   publishedAt: string;
   locale: string;
   seo?: StrapiSEO;
