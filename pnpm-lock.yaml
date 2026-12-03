@@ -260,6 +260,9 @@ settings:
 overrides:
   '@types/node': ^20.19.11
 
+patchedDependencies:
+  strapi-plugin-navigation@3.4.2: 8e4be287d56f10f6fcb22ad120d65e7f82bfe4038092c95111edca99bdaf2689
+
 importers:
 
   .:
@@ -485,7 +488,7 @@ importers:
         version: 6.30.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       strapi-plugin-navigation:
         specifier: ^3.4.2
-        version: 3.4.2(92b6c62df86d3bfc0e52611299cf5da6)
+        version: 3.4.2(patch_hash=8e4be287d56f10f6fcb22ad120d65e7f82bfe4038092c95111edca99bdaf2689)(92b6c62df86d3bfc0e52611299cf5da6)
       styled-components:
         specifier: ^6.6.0
         version: 6.6.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -33650,7 +33653,7 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  strapi-plugin-navigation@3.4.2(92b6c62df86d3bfc0e52611299cf5da6):
+  strapi-plugin-navigation@3.4.2(patch_hash=8e4be287d56f10f6fcb22ad120d65e7f82bfe4038092c95111edca99bdaf2689)(92b6c62df86d3bfc0e52611299cf5da6):
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
