@@ -19,7 +19,7 @@
     <div v-if="section.callToAction" class="mt-8 md:mt-10">
       <BaseButton
         rounded
-        :to="section.callToAction.url || undefined"
+        :to="section.callToAction.url"
         :target="isExternal ? '_blank' : undefined"
         :trailing-icon="isExternal ? 'i-lucide-arrow-up-right' : undefined"
       >

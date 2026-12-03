@@ -3,7 +3,7 @@
   "info": {
     "displayName": "CallToAction",
     "icon": "cursor",
-    "description": "Button with link (relative path, https:// or mailto:) or downloadable file, and optional hint below"
+    "description": "Button with link (relative path, https:// or mailto:), optional icon and optional hint below"
   },
   "options": {},
   "attributes": {
@@ -12,11 +12,18 @@
       "required": true
     },
     "url": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
-    "file": {
-      "type": "media",
-      "multiple": false
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "arrow-right",
+        "arrow-up-right",
+        "download-simple",
+        "envelope-simple",
+        "file-text"
+      ]
     },
     "hint": {
       "type": "string"

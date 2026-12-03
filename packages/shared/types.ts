@@ -670,17 +670,19 @@ export interface SubpageHeader {
   backgroundColor?: Color | null;
 }
 
-export type UploadedFile = Pick<
-  UploadedImage,
-  'id' | 'documentId' | 'name' | 'url' | 'ext' | 'mime' | 'size'
->;
+/** Phosphor icon names (without `ph-` prefix) for call to action buttons */
+export type CallToActionIcon =
+  | 'arrow-right'
+  | 'arrow-up-right'
+  | 'download-simple'
+  | 'envelope-simple'
+  | 'file-text';
 
 export interface SubpageCallToAction {
   id: number;
   text: string;
-  /** Either url or file is set; file renders as download */
-  url?: string | null;
-  file?: UploadedFile | null;
+  url: string;
+  icon?: CallToActionIcon | null;
   hint?: string | null;
 }
 

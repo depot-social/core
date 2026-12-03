@@ -254,15 +254,23 @@ export interface SingleTypeBlocksAccordionBlock extends Struct.ComponentSchema {
 export interface SingleTypeBlocksCallToAction extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_call_to_actions';
   info: {
-    description: 'Button with link (relative path, https:// or mailto:) or downloadable file, and optional hint below';
+    description: 'Button with link (relative path, https:// or mailto:), optional icon and optional hint below';
     displayName: 'CallToAction';
     icon: 'cursor';
   };
   attributes: {
-    file: Schema.Attribute.Media;
     hint: Schema.Attribute.String;
+    icon: Schema.Attribute.Enumeration<
+      [
+        'arrow-right',
+        'arrow-up-right',
+        'download-simple',
+        'envelope-simple',
+        'file-text',
+      ]
+    >;
     text: Schema.Attribute.String & Schema.Attribute.Required;
-    url: Schema.Attribute.String;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
