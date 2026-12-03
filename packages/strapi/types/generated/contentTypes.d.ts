@@ -873,6 +873,100 @@ export interface ApiMessageMessage extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMetaPageMetaPage extends Struct.CollectionTypeSchema {
+  collectionName: 'meta_pages';
+  info: {
+    description: 'Info and legal pages: header, sections and an icon for the generated topic cards';
+    displayName: 'Meta Page';
+    pluralName: 'meta-pages';
+    singularName: 'meta-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    header: Schema.Attribute.Component<
+      'single-type-blocks.subpage-header',
+      false
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    icon: Schema.Attribute.Enumeration<
+      [
+        'file-text',
+        'calendar-dots',
+        'list-checks',
+        'handshake',
+        'heart',
+        'scales',
+        'shield-check',
+        'info',
+        'question',
+        'book-open',
+        'key',
+        'users',
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::meta-page.meta-page'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.DynamicZone<
+      [
+        'single-type-blocks.text-section',
+        'single-type-blocks.faqs',
+        'single-type-blocks.collapsible-section',
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    slug: Schema.Attribute.UID<'title'> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
@@ -1102,7 +1196,11 @@ export interface ApiSubpageSubpage extends Struct.CollectionTypeSchema {
     >;
     publishedAt: Schema.Attribute.DateTime;
     sections: Schema.Attribute.DynamicZone<
-      ['single-type-blocks.text-section', 'single-type-blocks.faqs']
+      [
+        'single-type-blocks.text-section',
+        'single-type-blocks.faqs',
+        'single-type-blocks.collapsible-section',
+      ]
     > &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1726,6 +1824,7 @@ declare module '@strapi/strapi' {
       'api::faq.faq': ApiFaqFaq;
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::message.message': ApiMessageMessage;
+      'api::meta-page.meta-page': ApiMetaPageMetaPage;
       'api::page.page': ApiPagePage;
       'api::purpose.purpose': ApiPurposePurpose;
       'api::resource.resource': ApiResourceResource;

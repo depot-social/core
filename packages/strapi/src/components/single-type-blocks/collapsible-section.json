@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_single_type_blocks_collapsible_sections",
+  "info": {
+    "displayName": "CollapsibleSection",
+    "icon": "arrowDown",
+    "description": "Collapsible block with title and rich text, e.g. notes"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "content": {
+      "type": "richtext"
+    },
+    "columns": {
+      "type": "enumeration",
+      "enum": ["one", "two"],
+      "default": "one"
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

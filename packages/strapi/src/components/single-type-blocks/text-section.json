@@ -13,6 +13,9 @@
     "headline": {
       "type": "text"
     },
+    "intro": {
+      "type": "text"
+    },
     "content": {
       "type": "richtext"
     },

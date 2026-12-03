@@ -49,7 +49,8 @@
       "type": "dynamiczone",
       "components": [
         "single-type-blocks.text-section",
-        "single-type-blocks.faqs"
+        "single-type-blocks.faqs",
+        "single-type-blocks.collapsible-section"
       ],
       "pluginOptions": {
         "i18n": {

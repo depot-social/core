@@ -254,14 +254,32 @@ export interface SingleTypeBlocksAccordionBlock extends Struct.ComponentSchema {
 export interface SingleTypeBlocksCallToAction extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_call_to_actions';
   info: {
-    description: 'Button with link (relative path, https:// or mailto:) and optional hint below';
+    description: 'Button with link (relative path, https:// or mailto:) or downloadable file, and optional hint below';
     displayName: 'CallToAction';
     icon: 'cursor';
   };
   attributes: {
+    file: Schema.Attribute.Media;
     hint: Schema.Attribute.String;
     text: Schema.Attribute.String & Schema.Attribute.Required;
-    url: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface SingleTypeBlocksCollapsibleSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_collapsible_sections';
+  info: {
+    description: 'Collapsible block with title and rich text, e.g. notes';
+    displayName: 'CollapsibleSection';
+    icon: 'arrowDown';
+  };
+  attributes: {
+    columns: Schema.Attribute.Enumeration<['one', 'two']> &
+      Schema.Attribute.DefaultTo<'one'>;
+    content: Schema.Attribute.RichText;
+    defaultOpen: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -273,6 +291,7 @@ export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
     icon: 'question';
   };
   attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
     faqs: Schema.Attribute.Relation<'oneToMany', 'api::faq.faq'>;
     headline: Schema.Attribute.String;
     label: Schema.Attribute.String;
@@ -298,12 +317,18 @@ export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
 export interface SingleTypeBlocksSubpageHeader extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_subpage_headers';
   info: {
-    description: 'Header for subpages: image, optional label, headline, plain text subline and background color';
+    description: 'Page header for subpages and meta pages: image, label, headline, subline, copy, badge, call to action and background color';
     displayName: 'SubpageHeader';
     icon: 'picture';
   };
   attributes: {
     backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    badge: Schema.Attribute.String;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    copy: Schema.Attribute.Text;
     headline: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
     imageDescription: Schema.Attribute.String;
@@ -326,6 +351,7 @@ export interface SingleTypeBlocksTextSection extends Struct.ComponentSchema {
     >;
     content: Schema.Attribute.RichText;
     headline: Schema.Attribute.Text;
+    intro: Schema.Attribute.Text;
     label: Schema.Attribute.String;
   };
 }
@@ -347,6 +373,7 @@ declare module '@strapi/strapi' {
       'single-type-blocks.accordion': SingleTypeBlocksAccordion;
       'single-type-blocks.accordion-block': SingleTypeBlocksAccordionBlock;
       'single-type-blocks.call-to-action': SingleTypeBlocksCallToAction;
+      'single-type-blocks.collapsible-section': SingleTypeBlocksCollapsibleSection;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;
       'single-type-blocks.subpage-header': SingleTypeBlocksSubpageHeader;

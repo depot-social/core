@@ -664,19 +664,30 @@ export interface SubpageHeader {
   label?: string | null;
   headline?: string | null;
   subline?: string | null;
+  copy?: string | null;
+  badge?: string | null;
+  callToAction?: SubpageCallToAction | null;
   backgroundColor?: Color | null;
 }
+
+export type UploadedFile = Pick<
+  UploadedImage,
+  'id' | 'documentId' | 'name' | 'url' | 'ext' | 'mime' | 'size'
+>;
 
 export interface SubpageCallToAction {
   id: number;
   text: string;
-  url: string;
+  /** Either url or file is set; file renders as download */
+  url?: string | null;
+  file?: UploadedFile | null;
   hint?: string | null;
 }
 
 export enum SubpageSectionComponent {
   TEXT_SECTION = 'single-type-blocks.text-section',
   FAQS = 'single-type-blocks.faqs',
+  COLLAPSIBLE_SECTION = 'single-type-blocks.collapsible-section',
 }
 
 export interface SubpageTextSection {
@@ -684,6 +695,7 @@ export interface SubpageTextSection {
   id: number;
   label?: string | null;
   headline?: string | null;
+  intro?: string | null;
   content?: string | null;
   callToAction?: SubpageCallToAction | null;
 }
@@ -694,13 +706,52 @@ export interface SubpageFaqsSection {
   label?: string | null;
   headline?: string | null;
   faqs?: FAQ[];
+  backgroundColor?: Color | null;
 }
 
-export type SubpageSection = SubpageTextSection | SubpageFaqsSection;
+export interface SubpageCollapsibleSection {
+  __component: SubpageSectionComponent.COLLAPSIBLE_SECTION;
+  id: number;
+  title: string;
+  content?: string | null;
+  columns?: 'one' | 'two' | null;
+  defaultOpen?: boolean | null;
+}
+
+export type SubpageSection =
+  | SubpageTextSection
+  | SubpageFaqsSection
+  | SubpageCollapsibleSection;
 
 export interface Subpage extends StrapiBaseEntity {
   title: string;
   slug: string;
+  header?: SubpageHeader | null;
+  sections?: SubpageSection[];
+  publishedAt: string;
+  locale: string;
+  seo?: StrapiSEO;
+}
+
+/** Phosphor icon names (without `ph-` prefix), only used for the generated topic cards */
+export type MetaPageIcon =
+  | 'file-text'
+  | 'calendar-dots'
+  | 'list-checks'
+  | 'handshake'
+  | 'heart'
+  | 'scales'
+  | 'shield-check'
+  | 'info'
+  | 'question'
+  | 'book-open'
+  | 'key'
+  | 'users';
+
+export interface MetaPage extends StrapiBaseEntity {
+  title: string;
+  slug: string;
+  icon?: MetaPageIcon | null;
   header?: SubpageHeader | null;
   sections?: SubpageSection[];
   publishedAt: string;
