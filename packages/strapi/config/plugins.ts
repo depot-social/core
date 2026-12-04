@@ -107,12 +107,20 @@ export default ({ env }) => ({
                     enabled: true,
                 },
             ],
-            contentTypes: ['api::page.page'],
+            contentTypes: [
+                'api::page.page',
+                'api::editorial-page.editorial-page',
+                'api::meta-page.meta-page',
+            ],
             contentTypesNameFields: {
                 'api::page.page': ['headline'],
+                'api::editorial-page.editorial-page': ['title'],
+                'api::meta-page.meta-page': ['title'],
             },
             pathDefaultFields: {
                 'api::page.page': ['slug'],
+                'api::editorial-page.editorial-page': ['slug'],
+                'api::meta-page.meta-page': ['slug'],
             },
             allowedLevels: 2,
         },
