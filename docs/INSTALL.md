@@ -82,6 +82,23 @@ This builds the backend packages and loads Strapi offline. On an empty database 
 
 The import applies `packages/strapi/permissions.json`, publishes a German starter homepage and creates the resource search page. Existing pages, including homepage drafts, are preserved. With the emails plugin enabled, setup fills missing template fields. You can run the same command after upgrading or enabling a plugin.
 
+### Private Nuxt read token
+
+Setup creates a dedicated, non-expiring custom Content API token named `nuxt-resource-read` with exactly two permissions: `api::resource.resource.find` and `plugin::users-permissions.user.find`. It saves the key as `NUXT_STRAPI_READ_TOKEN` in the ignored root `.env`. Docker Compose reads this file on the host. A second setup run keeps the same key and database token when the key is valid and has exactly these permissions, including a suitable manually provisioned token.
+
+After a database reset, a lost key or a permissions change, setup reports the mismatch. Restore the matching key, or explicitly authorize setup to replace the managed token:
+
+```bash
+# Node
+pnpm setup:strapi --recreate-read-token
+
+# Docker (stop the app first)
+docker compose run --rm app pnpm --filter @depot/strapi setup:defaults --recreate-read-token
+docker compose up -d --force-recreate app
+```
+
+Even with this option, a valid key is kept. Restart Nuxt after changing the key. If you export the variable in your shell, unset it before recovery so the shell cannot override the new file value.
+
 ### Permission overview
 
 | Role | Project defaults |
@@ -111,7 +128,7 @@ This operation replaces those views, including local changes to their layouts. I
 
 ## 4. Start the application and create the administrator
 
-Run `pnpm dev` (Docker: `docker compose up`) and create the first administrator at http://127.0.0.1:1337/admin. Nuxt serves the frontend at http://127.0.0.1:3000. Resource requests require a separately provisioned private `NUXT_STRAPI_READ_TOKEN` in the Nuxt server environment. Until it is configured, the resource search returns HTTP 503. See [User API permissions](USER_API_PERMISSIONS.md) for its scope and access checks.
+Run `pnpm dev` (Docker: `docker compose up`) and create the first administrator at http://127.0.0.1:1337/admin. Nuxt serves the frontend at http://127.0.0.1:3000. Nuxt uses the private read token from step 3 for resource requests. See [User API permissions](USER_API_PERMISSIONS.md) for the access checks.
 
 ## 5. Configure email and user authentication
 

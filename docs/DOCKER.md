@@ -22,7 +22,7 @@ The one-off setup starts MySQL and Mailpit and imports the project defaults. Sub
 | MySQL from the host | `127.0.0.1:3307` |
 | SMTP from the host | `127.0.0.1:1025` |
 
-For first-time application setup, follow [Installation and Strapi setup](INSTALL.md). Create the admin account after the first import. Provision the private Nuxt read token separately as described in the installation guide.
+For first-time application setup, follow [Installation and Strapi setup](INSTALL.md). Create the admin account after the first import. The import writes the private Nuxt read token to the ignored root `.env` and keeps a valid token on subsequent runs.
 
 ## Configuration
 

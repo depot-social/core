@@ -15,6 +15,8 @@ const { compileStrapi, createStrapi } = require('@strapi/strapi');
 
 const { importStarterContent } = require('./starter-content.cjs');
 
+const { setupReadToken } = require('./setup-read-token.cjs');
+
 async function main() {
   const context = await compileStrapi();
   const app = createStrapi(context);
@@ -79,6 +81,11 @@ async function main() {
       );
       await importStarterContent(app);
     });
+    await setupReadToken(
+      app,
+      path.resolve(__dirname, '../../../.env'),
+      process.argv.includes('--recreate-read-token')
+    );
   } finally {
     await app.destroy();
   }
