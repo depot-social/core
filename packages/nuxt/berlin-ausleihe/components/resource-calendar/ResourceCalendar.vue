@@ -58,11 +58,22 @@
         :resource-id="resource.documentId"
       />
     </div>
-    <div class="mt-10 w-full">
+
+    <hr class="w-full my-10 text-secondary" />
+
+    <div class="flex justify-between flex-wrap gap-6">
       <BerlinResourceCalendarSubmit
         :resource-id="resource.documentId"
         :selection="activeSelection"
       />
+
+      <NuxtLink
+        class="underline external-link flex h-max leading-none"
+        to="https://engagiertes.berlin/de/einreichen/melden/"
+        external
+      >
+        {{ $t('reportIllegalContent') }}
+      </NuxtLink>
     </div>
   </div>
 </template>
@@ -70,7 +81,7 @@
 <script setup lang="ts">
 import type {
   AvailabilitiesGetCalendarResponseData,
-  Resource,
+  ResourceContent,
 } from '@depot/shared';
 import {
   getLocalTimeZone,
@@ -79,16 +90,7 @@ import {
 } from '@internationalized/date';
 // import '@phosphor-icons/web/regular';
 import { differenceInCalendarDays, set } from 'date-fns';
-import {
-  computed,
-  defineProps,
-  onBeforeUnmount,
-  onMounted,
-  reactive,
-  ref,
-  shallowRef,
-  watch,
-} from 'vue';
+import { computed, defineProps, reactive, shallowRef, watch } from 'vue';
 import type {
   CalendarActiveSelection,
   OnChangeDateParams,
@@ -97,7 +99,7 @@ import { useDateFormat } from '~/base/composables/useDateFormat';
 import { fetchMaxAvailableUnits } from '~/base/utils/availabilities';
 
 const props = defineProps<{
-  resource: Resource;
+  resource: ResourceContent;
   availabilities?: AvailabilitiesGetCalendarResponseData;
 }>();
 
@@ -110,21 +112,7 @@ const timeZone = getLocalTimeZone();
 const today = getToday(timeZone);
 
 // Show two months from the tailwind `md` breakpoint on, one month below
-const isMd = ref(false);
-let mdMediaQuery: MediaQueryList | undefined;
-const onMdChange = (event: MediaQueryListEvent) => {
-  isMd.value = event.matches;
-};
-
-onMounted(() => {
-  mdMediaQuery = window.matchMedia('(min-width: 48rem)');
-  isMd.value = mdMediaQuery.matches;
-  mdMediaQuery.addEventListener('change', onMdChange);
-});
-
-onBeforeUnmount(() => {
-  mdMediaQuery?.removeEventListener('change', onMdChange);
-});
+const isMd = useIsMdScreen();
 
 const selectedRange = shallowRef<{
   start: DateValue | undefined;

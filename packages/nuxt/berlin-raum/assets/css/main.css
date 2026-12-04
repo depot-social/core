@@ -281,11 +281,24 @@ strong {
   scroll-margin-top: 1.25rem;
 }
 
+p a,
+label a {
+  @apply font-bold text-black;
+}
+
 input:focus,
 select:focus,
 textarea:focus,
 .badge:focus {
   @apply outline-none ring-2;
+}
+
+/* override orange badge from base layer with berlin branding */
+.badge.badge-primary,
+.badge.badge-primary:hover,
+.badge.badge-primary:focus {
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
 }
 
 /* hot fix */
@@ -305,7 +318,7 @@ textarea:focus,
   background-color: currentColor;
   width: 1em;
   height: 0.8em;
-  margin: 0 0.5em -0.1em 0.2em;
+  margin-left: 0.2em;
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: left;
