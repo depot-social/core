@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 import type { Booking } from '@depot/shared';
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import defaults from '../../templates.json';
 import createEmailsService from '../services/emails-service';
 
 const booking = {
@@ -45,6 +46,32 @@ afterEach(() => {
 });
 
 describe('booking status emails', () => {
+  test.each(['true', 'false'])(
+    'renders the installed templates with pricing %s',
+    async (enabled) => {
+      vi.stubEnv('STRAPI_PLUGIN_PRICES', enabled);
+      const { service, sendTemplatedEmail } = setup(defaults);
+      expect(await service.sendBookingRequestMail(booking.documentId)).toBe(
+        true
+      );
+      expect(await service.sendBookingConfirmedMail(booking)).toBe(true);
+      expect(
+        await service.sendBookingCancelledMail(booking, {
+          role: 'customer',
+          name: 'Anna',
+        })
+      ).toBe(true);
+      expect(sendTemplatedEmail).toHaveBeenCalledTimes(4);
+      for (const [, mail] of sendTemplatedEmail.mock.calls) {
+        expect(mail.html).toContain('Bohrer');
+        expect(mail.html).toContain('/bookings/booking-42');
+      }
+      expect(sendTemplatedEmail.mock.calls[0][1].html.includes('Kaution')).toBe(
+        enabled === 'true'
+      );
+    }
+  );
+
   test('uses relative booking links when the base URL is empty', async () => {
     vi.stubEnv('PUBLIC_DEPOT_BASE_URL', '');
     vi.resetModules();

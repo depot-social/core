@@ -22,7 +22,7 @@ All email template content is stored in the singleType `plugin::emails.email-tem
 | `bookingConfirmed` | Notify customer after the resource owner confirms a booking |
 | `bookingCancelled` | Notify customer and resource owner after either party cancels |
 | `resourceAwaitsActivation` | Notify depot administrator about a new resource requiring review/approval |
-| `organizationAwaitsActivation` | Notify depot administrator about a new organization requesting non-profit recognition |
+| `organizationAwaitsActivation` | Template for reviewing a non-profit application. The current service renders it but does not send it. |
 | `berlinBooking` | Notify Berlin room provider about a new booking request (and copy to requester) |
 | `emailConfirmation` | Registration: confirm email address (sent by users-permissions, see below) |
 | `resetPassword` | Forgot password: reset link (sent by users-permissions, see below) |
@@ -72,82 +72,23 @@ Templates use a Mustache-like syntax compiled via lodash.template with minimal e
 - Interpolation (unescaped): `{{ variable }}`
 - Conditionals: `{{ #if condition }}` ... `{{ #elseif other }}` ... `{{ #else }}` ... `{{ /if }}`
 
-Example body snippet:
+### Templates installed by setup
 
-```mjml
-<mj-text>
-  You received a booking request from "{{ customerName }}".
-  {{ #if commentCustomer }}
-  Comment by the customer: "{{ commentCustomer }}".
-  {{ /if }}
-</mj-text>
-<mj-button href="{{ bookingUrl }}" background-color="#d8340a" color="#ffffff">
-  Confirm booking request
-</mj-button>
-```
-
-Example layout:
-
-```mjml
-<mjml>
-  <mj-head>
-    <mj-font name="Poppins" href="https://fonts.googleapis.com/css?family=Poppins" />
-  </mj-head>
-  <mj-body background-color="#fff2e1">
-    <mj-section>
-      <mj-column>
-        <mj-image width="170px" src="..."></mj-image>
-      </mj-column>
-    </mj-section>
-
-    <mj-section background-color="white" border-radius="8px">
-      <mj-column>
-        <mj-text font-size="18px" color="#d8340a" font-weight="700" font-family="Poppins, Arial">{{headline}}</mj-text>
-        {{content}}
-      </mj-column>
-    </mj-section>
-  </mj-body>
-  
-</mjml>
-```
-
-### Templates
-
-Copy each template into the corresponding field of `plugin::emails.email-template` inside your Strapi backend ([Content Types > Email templates](/admin/content-manager/single-types/plugin::emails.email-template?plugins[i18n][locale]=en)).
-
-Body templates contain MJML fragments for the shared `layout`.
-For an up-to-date list of all avaiable `{{placeholders}}` refer to `emails-service.ts`.
+Run `pnpm setup:strapi` from the repository root to fill missing template fields in **Content Manager → Email templates**. Edit them there after installation. The [shipped defaults](templates.json) below use the same field names as the Single Type. The customer-specific raffle fields are left untouched.
 
 #### `layout`
 
 ```mjml
 <mjml>
-      <mj-head>
-        <mj-font name="Poppins" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans+Condensed:wght@400;700" />
-        <mj-font name="IBM Plex Sans Condensed" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans+Condensed:wght@400;700" />
-      </mj-head>
-      <mj-body background-color="#EBEBEB">
-        <mj-section>
-          <mj-column>
-            <mj-image width="300px" border-radius="5px" src="data:image/png;base...."></mj-image>
-          </mj-column>
-        </mj-section>
-
-        <mj-section background-color="white" border-radius="8px">
-          <mj-column>
-            <mj-text font-size="18px" font-weight="700" font-family="IBM Plex Sans Condensed, sans-serif">{{headline}}</mj-text>
-            {{content}}
-          </mj-column>
-        </mj-section>
-        <mj-section>
-          <mj-column>
-            <mj-text font-family="IBM Plex Sans Condensed, sans-serif" align="center" font-weight="bold" color="#575757" font-size="18px">
-              FOOTER
-            </mj-text>
-          </mj-column>
-        </mj-section>
-      </mj-body>
-    </mjml>
+  <mj-body background-color="#ebebeb">
+    <mj-section background-color="#ffffff" border-radius="8px">
+      <mj-column>
+        <mj-text font-size="18px" font-weight="bold">{{ headline }}</mj-text>
+        {{ content }}
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
 ```
 
 #### `bookingRequestTitle`
@@ -159,25 +100,12 @@ Neue Buchungsanfrage für {{resourceTitle}}
 #### `bookingRequestBody`
 
 ```mjml
-<mj-text font-family="Poppins, Arial">
-Du hast eine Buchungsanfrage von "{{customerName}}" über das depot erhalten! Hier findest Du die Details:
-Angefragte Ressource: {{bookedUnits}}x {{resourceTitle}} im Zeitraum {{start}} - {{ende}} (@todo Tage/Stunden)
-Preis: {{priceText}}
-{{ if commentCustomer }}
-Die Ausleiher:in hat folgende Nachricht hinterlassen: "{{commentCustomer}}".
+<mj-text>{{ priceText }}</mj-text>
+<mj-text>{{ customerName }} möchte {{ bookedUnits }} × {{ resourceTitle }} von {{ start }} bis {{ ende }} ausleihen.</mj-text>
+{{ #if commentCustomer }}
+<mj-text>Nachricht zur Anfrage: {{ commentCustomer }}</mj-text>
 {{ /if }}
-Die vollständige Buchung kannst Du <a href="{{bookingUrl}}">in Deinem depot</a> einsehen.
-<strong>Du bist mit der Buchung einverstanden?</strong>
-</mj-text>
-<mj-button font-family="Poppins, Arial" href="{{bookingUrl}}" background-color="#d8340a" color="#ffffff">
-  Anfrage bestätigen
-</mj-button>
-<mj-text font-family="Poppins, Arial">
-Du möchtest Änderungen am Buchungszeitraum vornehmen, die Stückzahl verändern oder die Buchung stornieren?
-</mj-text>
-<mj-button font-family="Poppins, Arial" href="{{bookingUrl}}" background-color="#d9d9d9" color="#000000">
-  Buchung bearbeiten
-</mj-button>
+<mj-button href="{{ bookingUrl }}">Buchungsanfrage ansehen</mj-button>
 ```
 
 #### `bookingConfirmedTitle`
@@ -221,11 +149,6 @@ Buchung bestätigt
 <mj-button href="{{ bookingUrl }}">
   Buchung ansehen
 </mj-button>
-
-<mj-text>
-  Viele Grüße<br />
-  dein depot-Team
-</mj-text>
 ```
 
 #### `bookingCancelledTitle`
@@ -265,11 +188,6 @@ Buchung storniert
 <mj-button href="{{ bookingUrl }}">
   Stornierte Buchung ansehen
 </mj-button>
-
-<mj-text>
-  Viele Grüße<br />
-  dein depot-Team
-</mj-text>
 ```
 
 #### `resourceAwaitsActivationTitle`
@@ -281,29 +199,63 @@ Neue Ressource freischalten: {{resourceTitle}}
 #### `resourceAwaitsActivationBody`
 
 ```mjml
-<mj-text font-family="Poppins, Arial">
-Die depot Nutzer:in "{{username}}" hat die Ressource "{{resourceTitle}}" eingestellt.
-Diese ist unter <a href="{{fullResourceUrl}}">"{{fullResourceUrl}}"</a> zu finden.
-Um die Ressource freizuschalten, gehen Sie bitte auf 'Ressource bearbeiten' und setzen Sie ein Häckchen bei 'Genehmigt'.
-Die Nutzer:in wird daraufhin automatisch über die Freischaltung verständigt.
-</mj-text>
+<mj-text>{{ username }} hat „{{ resourceTitle }}“ eingestellt. Bitte prüfe die Ressource vor der Veröffentlichung in der Verwaltung.</mj-text>
 ```
 
 #### `organizationAwaitsActivationTitle`
 
 ```text
-Antrag auf Gemeinnützigkeit von {{username}}
+Antrag auf Anerkennung der Gemeinnützigkeit
 ```
 
 #### `organizationAwaitsActivationBody`
 
 ```mjml
-<mj-text font-family="Poppins, Arial">
-Liebe:r Administrator:in,
-Die depot Nutzer:in "{{username}}" hat für die Organisation "{{organizationName}}" um Anerkennung auf Gemeinnützigkeit gebeten.
-Das Profil der Nutzer:in ist unter "{{profileUrl}}" zu finden.
-Als Bewilligungsgrund wurde folgender genannt: "{{reason}}".
-Es wurde zudem ein Anhang unter "{{attachmentUrl}}" hinterlegt und mit dem Nutzerprofil verknüpft.
-Um dem Antrag zu zustimmen, gehen Sie bitte in Ihrem Browser auf "{{profileUrl}}".
-</mj-text>
+<mj-text>Ein Antrag auf Anerkennung der Gemeinnützigkeit liegt vor. Bitte prüfe die Angaben zur Organisation in der Verwaltung.</mj-text>
+```
+
+#### `berlinBookingTitle`
+
+```text
+Raumanfrage für {{ resourceTitle }}
+```
+
+#### `berlinBookingTitleCopy`
+
+```text
+Deine Raumanfrage für {{ resourceTitle }}
+```
+
+#### `berlinBookingBody`
+
+```mjml
+<mj-text>{{ contactName }} fragt den Raum „{{ resourceTitle }}“ für den Zeitraum vom {{ startDate }} bis {{ endDate }} an.</mj-text>
+<mj-text>Vorhaben: {{ projectTitle }}<br />{{ projectDescription }}<br />Anzahl der Personen: {{ personCount }}</mj-text>
+<mj-text>Kontakt: {{ contactEmail }}</mj-text>
+```
+
+#### `emailConfirmationTitle`
+
+```text
+E-Mail-Adresse bestätigen
+```
+
+#### `emailConfirmationBody`
+
+```mjml
+<mj-text>Bitte bestätige deine E-Mail-Adresse, um die Registrierung abzuschließen.</mj-text>
+<mj-button href="{{ URL }}?confirmation={{ CODE }}">E-Mail-Adresse bestätigen</mj-button>
+```
+
+#### `resetPasswordTitle`
+
+```text
+Passwort zurücksetzen
+```
+
+#### `resetPasswordBody`
+
+```mjml
+<mj-text>Über diesen Link kannst du ein neues Passwort festlegen. Wenn du das Zurücksetzen nicht angefordert hast, kannst du diese Nachricht ignorieren.</mj-text>
+<mj-button href="{{ URL }}?code={{ TOKEN }}">Neues Passwort festlegen</mj-button>
 ```

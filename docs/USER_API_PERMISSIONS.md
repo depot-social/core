@@ -41,6 +41,8 @@ access, and this internal metadata is omitted from Nuxt responses.
 
 ## Configure each environment
 
+The [development setup](INSTALL.md#private-nuxt-read-token) handles token creation and the two default roles. To configure an environment manually:
+
 1. In Strapi **Settings → API Tokens**, create a dedicated **Custom** token with
    only these actions:
    - `api::resource.resource.find`
