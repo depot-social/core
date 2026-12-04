@@ -78,7 +78,7 @@ With the database available and the application stopped, run:
 pnpm setup:strapi
 ```
 
-This builds the backend packages and loads Strapi offline. On an empty database it imports the six Content Manager views from `packages/strapi/configuration.json` before Strapi generates its layouts. Later runs retain existing views. If Strapi already initialized the database, use the [explicit view restore](#deliberately-replace-the-content-manager-views) to adopt the project layouts.
+This builds the backend packages and loads Strapi offline. On an empty database it imports the Content Manager views and component field labels from `packages/strapi/configuration.json` before Strapi generates its layouts. Later runs retain existing views. If Strapi already initialized the database, use the [explicit view restore](#deliberately-replace-the-content-manager-views) to adopt the project layouts.
 
 The import applies `packages/strapi/permissions.json`, publishes a German starter homepage and creates the resource search page. Existing pages, including homepage drafts, are preserved. With the emails plugin enabled, setup fills missing template fields. You can run the same command after upgrading or enabling a plugin.
 

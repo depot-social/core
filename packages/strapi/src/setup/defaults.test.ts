@@ -195,11 +195,16 @@ describe('Project defaults import', () => {
     for (const row of configuration) {
       const view = JSON.parse(row.value);
       const [namespace, name] = view.uid.split('.');
-      const schemaPath = namespace.startsWith('api::')
-        ? `packages/strapi/src/api/${namespace.slice(
-            5
-          )}/content-types/${name}/schema.json`
-        : `packages/strapi/src/plugins/emails/server/content-types/${name}/schema.json`;
+      let schemaPath: string;
+      if (view.isComponent) {
+        schemaPath = `packages/strapi/src/components/${namespace}/${name}.json`;
+      } else if (namespace === 'plugin::users-permissions') {
+        schemaPath = `packages/strapi/src/extensions/users-permissions/content-types/${name}/schema.json`;
+      } else if (namespace.startsWith('api::')) {
+        schemaPath = `packages/strapi/src/api/${namespace.slice(5)}/content-types/${name}/schema.json`;
+      } else {
+        schemaPath = `packages/strapi/src/plugins/${namespace.slice('plugin::'.length)}/server/content-types/${name}/schema.json`;
+      }
       const { attributes } = JSON.parse(readFileSync(schemaPath, 'utf8'));
       for (const field of Object.keys(view.metadatas)) {
         expect(
