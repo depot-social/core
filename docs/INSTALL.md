@@ -2,7 +2,7 @@
 
 This guide prepares a depot installation from an empty database. It applies independently of how the application processes are started. For container lifecycle and commands inside containers, see [Docker development](DOCKER.md).
 
-The application distinguishes three things: configuration files and environment variables, Strapi settings/permissions stored in the database, and website content. Starting the servers creates database tables; it does not complete the latter two setup steps.
+For Docker, follow the [container quick start](DOCKER.md#start-development), then continue at step 4 below. For Node, follow steps 1–3 before the first server start so the import can install the project views on the empty database.
 
 ## 1. Prepare the environment
 
@@ -45,14 +45,11 @@ GRANT ALL PRIVILEGES ON strapi.* TO 'strapi_user'@'%';
 
 Use matching values in your environment. `DATABASE_PORT` is the port reachable by the application, which can differ from a port exposed to your workstation.
 
-Install and build the workspace dependencies:
+Install the workspace dependencies:
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm build:backend-packages
 ```
-
-The second command builds `@depot/shared` and all six local plugins. Their server entry points load compiled output. Repeat this build after editing these packages when running without a build watcher.
 
 ## 2. Choose plugins and layers
 
@@ -73,47 +70,30 @@ Plugin flags do not remove every dependent frontend feature. For example, bookin
 
 The default `./base` layer provides the standard site. `./berlin-raum` and `./berlin-ausleihe` use room/lending-specific fields and routes; their login/editing features can be enabled with `NUXT_PUBLIC_FEATURES_LOGIN=true` and `NUXT_PUBLIC_FEATURES_RESOURCE_EDITING=true`. Choose layers before supplying layer-specific content.
 
-## 3. Create the administrator
+## 3. Import project defaults
 
-Start the development services:
-
-```bash
-pnpm dev
-```
-
-Open http://127.0.0.1:1337/admin and create the first administrator. This account belongs to Strapi's admin panel; it is different from a frontend user in the Users & Permissions plugin.
-
-The frontend starts at http://127.0.0.1:3000. Until the following configuration and content steps are complete, content or permission errors on the website are expected.
-
-## 4. Import project defaults
-
-Stop the regular application process, keep the database available, and run:
+With the database available and the application stopped, run:
 
 ```bash
 pnpm setup:strapi
 ```
 
-This builds the backend workspace packages, compiles/loads Strapi without starting its HTTP server, and imports the project defaults. Restart the application afterwards.
+This builds the backend packages and loads Strapi offline. On an empty database it imports the six Content Manager views from `packages/strapi/configuration.json` before Strapi generates its layouts. Later runs retain existing views. If Strapi already initialized the database, use the [explicit view restore](#deliberately-replace-the-content-manager-views) to adopt the project layouts.
 
-The command reads two versioned files:
-
-- `packages/strapi/configuration.json`: Content Manager field metadata and editing layouts. Missing settings are added; existing views are retained.
-- `packages/strapi/permissions.json`: required actions for the `public` and `authenticated` Users & Permissions roles. Authenticated users also receive the public catalog permissions. Roles are located by type, not by database-specific numeric IDs.
-
-The import adds missing grants and keeps additional/custom grants, role identities and existing settings. The exception is the obsolete Media Library read grants `plugin::upload.content-api.find` and `plugin::upload.content-api.findOne`: setup removes them from both Public and Authenticated, including grants from earlier setup runs. Custom roles are unchanged. Repeated execution does not duplicate permissions. Actions and views for disabled plugins are skipped with a message. Unknown action names fail the import, making an outdated preset visible. It does not create users, tokens, email-template content or website records.
+The import applies `packages/strapi/permissions.json`, publishes a German starter homepage and creates the resource search page. Existing pages, including homepage drafts, are preserved. With the emails plugin enabled, setup fills missing template fields. You can run the same command after upgrading or enabling a plugin.
 
 ### Permission overview
 
 | Role | Project defaults |
 | --- | --- |
-| Public | Read homepage, search-page configuration, pages, resources, categories, attributes, districts, purposes, FAQs, availability data and provider profiles; embedded media is included in content responses |
+| Public | Read homepage, search-page configuration, pages, resources, categories, attributes, districts, purposes, FAQs, and availability data; embedded media is included in content responses |
 | Authenticated | The public reads plus own-profile retrieval/update, resource creation/update/deletion, booking creation/detail/status update, availability management, personal dashboard, media upload and rental agreement download |
 
 Resource and availability ownership and booking-party/status checks continue to run after role authorization. The defaults do not grant generic user administration or Message, Conversation or Email Template CRUD. Strapi's built-in authentication permissions remain in place.
 
 The frontend does not need Media Library list/detail permissions: it receives media metadata through content `populate` and loads the returned file URLs directly. Authenticated `plugin::upload.content-api.upload` remains enabled for file uploads. To secure an installation initialized with the old preset, stop the application and re-run `pnpm setup:strapi`; changing the JSON alone does not revoke stored grants. Admin Media Library access is managed separately and is unaffected.
 
-The provider-profile permission is `users-permissions.user.find`: Strapi needs it to populate resource owners and booking parties. It also allows the user-list endpoint to return the non-private fields of the project's user schema. Review this grant and that schema when adapting public profile visibility for an installation.
+Setup revokes `plugin::users-permissions.user.find` and `findOne` from Public and Authenticated, including existing grants. The authenticated own-profile actions remain enabled. Review any custom end-user roles separately.
 
 The calendar and maximum-availability endpoints, price lookup, and Berlin booking/raffle mail endpoints explicitly declare `auth: false` in code. They do not need role checkboxes. Their availability still depends on the corresponding plugin being enabled.
 
@@ -128,6 +108,10 @@ pnpm --filter @depot/strapi configuration:restore --strategy replace
 ```
 
 This operation replaces those views, including local changes to their layouts. It does not import role permissions or content. Use `--strategy keep` instead to add missing settings only. Strapi's native configuration dump/restore handles database Core Store settings; Users & Permissions grants are stored separately and handled by `setup:strapi`.
+
+## 4. Start the application and create the administrator
+
+Run `pnpm dev` (Docker: `docker compose up`) and create the first administrator at http://127.0.0.1:1337/admin. Nuxt serves the frontend at http://127.0.0.1:3000. Resource requests require a separately provisioned private `NUXT_STRAPI_READ_TOKEN` in the Nuxt server environment. Until it is configured, the resource search returns HTTP 503. See [User API permissions](USER_API_PERMISSIONS.md) for its scope and access checks.
 
 ## 5. Configure email and user authentication
 
@@ -165,24 +149,11 @@ Open **Content Manager → Single Types → Email templates**. Maintain the MJML
 
 `emailConfirmationTitle`/`Body` and `resetPasswordTitle`/`Body` are rendered into the layout and synchronized into the core Users & Permissions store on startup and whenever this Single Type is saved. Non-empty custom templates overwrite manual edits in the corresponding core templates on the next sync. Empty fields retain Strapi's existing auth templates; invalid MJML is logged and the previous template is kept.
 
-For confirmation links use `{{ URL }}?confirmation={{ CODE }}`; for reset links use `{{ URL }}?code={{ TOKEN }}`. Booking confirmation/cancellation have built-in German fallback content. Other workflows, such as Berlin booking and raffle emails, need their corresponding fields populated before use.
+For confirmation links use `{{ URL }}?confirmation={{ CODE }}`; for reset links use `{{ URL }}?code={{ TOKEN }}`. Booking confirmation/cancellation have built-in German fallback content. Other workflows, such as room booking, use the imported fields. Customer-specific raffle templates are maintained separately.
 
-## 6. Create the minimum website content
+## 6. Customize website content
 
-Use the Content Manager to create the following records. These steps are manual so installations can supply their own content.
-
-### Homepage (base layer)
-
-Create the **Homepage** Single Type:
-
-- Set a header headline and description, and resource-section headings.
-- Add the **Accordion Accordion** component and at least one **Accordion Item** with a title and description. The base homepage reads this nested component directly; leaving it absent is insufficient.
-- Header Resources can initially be empty. When adding them later, select published resources with images.
-- **Save**, then **Publish** the Homepage. A draft is not returned by the public API.
-
-### Resources Search Page
-
-Create **Resources Search Page**, set a header headline and any FAQ-section heading. FAQs can initially be empty. **Save** the record: this Single Type has Draft & Publish disabled and does not need a separate Publish action.
+Edit **Homepage** and **Resources Search Page** in the Content Manager to replace the German starter text. Publish homepage edits when ready. Keep the accordion component on the base homepage. The search page uses Save only.
 
 ### Catalog and detail pages
 

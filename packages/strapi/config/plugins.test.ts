@@ -74,7 +74,7 @@ describe('Rental agreement plugin configuration', () => {
       PDF_APP_NAME: 'Stadtteil-Verleih',
       PDF_LOGO_PATH: 'branding/logo.svg',
     };
-    const configuration = plugins({ env: (name: string) => values[name] });
+    const configuration = plugins({ env: environment(values) });
 
     expect(configuration['rental-agreement'].config).toEqual({
       pdfAppName: 'Stadtteil-Verleih',

@@ -1,0 +1,20 @@
+{
+  "layout": "<mjml>\n  <mj-body background-color=\"#ebebeb\">\n    <mj-section background-color=\"#ffffff\" border-radius=\"8px\">\n      <mj-column>\n        <mj-text font-size=\"18px\" font-weight=\"bold\">{{ headline }}</mj-text>\n        {{ content }}\n      </mj-column>\n    </mj-section>\n  </mj-body>\n</mjml>",
+  "bookingRequestTitle": "Neue Buchungsanfrage für {{resourceTitle}}",
+  "bookingRequestBody": "<mj-text>{{ priceText }}</mj-text>\n<mj-text>{{ customerName }} möchte {{ bookedUnits }} × {{ resourceTitle }} von {{ start }} bis {{ ende }} ausleihen.</mj-text>\n{{ #if commentCustomer }}\n<mj-text>Nachricht zur Anfrage: {{ commentCustomer }}</mj-text>\n{{ /if }}\n<mj-button href=\"{{ bookingUrl }}\">Buchungsanfrage ansehen</mj-button>",
+  "bookingConfirmedTitle": "Buchung bestätigt",
+  "bookingConfirmedBody": "<mj-text>\n  Hallo {{ customerName }},\n</mj-text>\n\n<mj-text>\n  gute Nachrichten: {{ resourceOwnerName }} hat deine Buchung für\n  <strong>{{ resourceTitle }}</strong> bestätigt.\n</mj-text>\n\n<mj-text>\n  <strong>Deine Buchungsdetails</strong><br />\n  Beginn: {{ start }}<br />\n  Ende: {{ ende }}<br />\n  Anzahl: {{ bookedUnits }}<br />\n  Verleiher:in: {{ resourceOwnerName }}\n</mj-text>\n\n{{ #if priceText }}\n<mj-text>\n  {{ priceText }}\n</mj-text>\n{{ /if }}\n\n<mj-text>\n  Alle Details findest du in deiner Buchungsübersicht.\n  Wenn du Änderungen benötigst, storniere bitte die bestehende\n  Buchung und sende eine neue Anfrage.\n</mj-text>\n\n<mj-button href=\"{{ bookingUrl }}\">\n  Buchung ansehen\n</mj-button>",
+  "bookingCancelledTitle": "Buchung storniert",
+  "bookingCancelledBody": "<mj-text>\n  Hallo,\n</mj-text>\n\n<mj-text>\n  die Buchung für <strong>{{ resourceTitle }}</strong> wurde von\n  {{ actorName }} ({{ actorRole }}) storniert.\n</mj-text>\n\n<mj-text>\n  <strong>Details der stornierten Buchung</strong><br />\n  Ausleiher:in: {{ customerName }}<br />\n  Verleiher:in: {{ resourceOwnerName }}<br />\n  Beginn: {{ start }}<br />\n  Ende: {{ ende }}<br />\n  Anzahl: {{ bookedUnits }}\n</mj-text>\n\n<mj-text>\n  Diese Nachricht geht an beide Beteiligten.\n  Die stornierte Buchung kann nicht wieder aktiviert werden.\n  Falls ihr eine neue Buchung vereinbaren möchtet, ist eine\n  neue Buchungsanfrage erforderlich.\n</mj-text>\n\n<mj-button href=\"{{ bookingUrl }}\">\n  Stornierte Buchung ansehen\n</mj-button>",
+  "resourceAwaitsActivationTitle": "Neue Ressource freischalten: {{resourceTitle}}",
+  "resourceAwaitsActivationBody": "<mj-text>{{ username }} hat „{{ resourceTitle }}“ eingestellt. Bitte prüfe die Ressource vor der Veröffentlichung in der Verwaltung.</mj-text>",
+  "organizationAwaitsActivationTitle": "Antrag auf Anerkennung der Gemeinnützigkeit",
+  "organizationAwaitsActivationBody": "<mj-text>Ein Antrag auf Anerkennung der Gemeinnützigkeit liegt vor. Bitte prüfe die Angaben zur Organisation in der Verwaltung.</mj-text>",
+  "berlinBookingTitle": "Raumanfrage für {{ resourceTitle }}",
+  "berlinBookingTitleCopy": "Deine Raumanfrage für {{ resourceTitle }}",
+  "berlinBookingBody": "<mj-text>{{ contactName }} fragt den Raum „{{ resourceTitle }}“ für den Zeitraum vom {{ startDate }} bis {{ endDate }} an.</mj-text>\n<mj-text>Vorhaben: {{ projectTitle }}<br />{{ projectDescription }}<br />Anzahl der Personen: {{ personCount }}</mj-text>\n<mj-text>Kontakt: {{ contactEmail }}</mj-text>",
+  "emailConfirmationTitle": "E-Mail-Adresse bestätigen",
+  "emailConfirmationBody": "<mj-text>Bitte bestätige deine E-Mail-Adresse, um die Registrierung abzuschließen.</mj-text>\n<mj-button href=\"{{ URL }}?confirmation={{ CODE }}\">E-Mail-Adresse bestätigen</mj-button>",
+  "resetPasswordTitle": "Passwort zurücksetzen",
+  "resetPasswordBody": "<mj-text>Über diesen Link kannst du ein neues Passwort festlegen. Wenn du das Zurücksetzen nicht angefordert hast, kannst du diese Nachricht ignorieren.</mj-text>\n<mj-button href=\"{{ URL }}?code={{ TOKEN }}\">Neues Passwort festlegen</mj-button>"
+}

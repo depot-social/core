@@ -13,23 +13,47 @@ Module._initPaths();
 
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
 
+const { importStarterContent } = require('./starter-content.cjs');
+
 async function main() {
   const context = await compileStrapi();
   const app = createStrapi(context);
   try {
-    await app.load();
-    const { applyDefaults, flattenActions } = require(path.join(
-      context.distDir,
-      'src/setup/defaults.js'
-    ));
+    await app.register();
+    const {
+      applyPermissions,
+      flattenActions,
+      importMissingViews,
+    } = require(path.join(context.distDir, 'src/setup/defaults.js'));
     const configuration = JSON.parse(
       fs.readFileSync(path.join(__dirname, '../configuration.json'), 'utf8')
     );
     const preset = JSON.parse(
       fs.readFileSync(path.join(__dirname, '../permissions.json'), 'utf8')
     );
-    await app.db.transaction(async () =>
-      applyDefaults(
+    const hasPlugin = (name) => Boolean(app.plugin(name));
+    // Seed absent views after table creation, before Content Manager generates its defaults.
+    app.hook('strapi::content-types.afterSync').register(async () => {
+      await app.db.transaction(async () => {
+        await importMissingViews(
+          {
+            hasPlugin,
+            hasConfiguration: async (key) =>
+              Boolean(
+                await app.db
+                  .query('strapi::core-store')
+                  .findOne({ where: { key } })
+              ),
+            addConfiguration: (entry) =>
+              app.db.query('strapi::core-store').create({ data: entry }),
+          },
+          configuration
+        );
+      });
+    });
+    await app.bootstrap();
+    await app.db.transaction(async () => {
+      await applyPermissions(
         {
           actions: flattenActions(
             app
@@ -37,7 +61,7 @@ async function main() {
               .service('users-permissions')
               .getActions()
           ),
-          hasPlugin: (name) => Boolean(app.plugin(name)),
+          hasPlugin,
           findRole: (type) =>
             app.db
               .query('plugin::users-permissions.role')
@@ -50,19 +74,11 @@ async function main() {
             app.db
               .query('plugin::users-permissions.permission')
               .deleteMany({ where: { role, action: { $in: actions } } }),
-          hasConfiguration: async (key) =>
-            Boolean(
-              await app.db
-                .query('strapi::core-store')
-                .findOne({ where: { key } })
-            ),
-          addConfiguration: (entry) =>
-            app.db.query('strapi::core-store').create({ data: entry }),
         },
-        configuration,
         preset
-      )
-    );
+      );
+      await importStarterContent(app);
+    });
   } finally {
     await app.destroy();
   }

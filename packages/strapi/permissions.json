@@ -16,8 +16,7 @@
     "api::purpose.purpose.findOne",
     "api::faq.faq.find",
     "api::faq.faq.findOne",
-    "api::availability.availability.find",
-    "plugin::users-permissions.user.find"
+    "api::availability.availability.find"
   ],
   "authenticated": [
     "plugin::users-permissions.user.me",

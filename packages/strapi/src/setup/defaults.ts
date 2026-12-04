@@ -22,6 +22,10 @@ export type DefaultsStore = {
     roleId: number,
     actions: readonly string[]
   ) => Promise<{ count: number }>;
+};
+
+export type ViewStore = {
+  hasPlugin: (name: string) => boolean;
   hasConfiguration: (key: string) => Promise<boolean>;
   addConfiguration: (entry: ConfigurationEntry) => Promise<unknown>;
 };
@@ -31,8 +35,10 @@ type ActionMap = Record<
   { controllers: Record<string, Record<string, unknown>> }
 >;
 
-// Embedded media needs no Media Library read grants. Revoke the old defaults.
-const mediaReadActions = new Set([
+// Public resource data and embedded media no longer require these grants.
+const obsoleteReadActions = new Set([
+  'plugin::users-permissions.user.find',
+  'plugin::users-permissions.user.findOne',
   'plugin::upload.content-api.find',
   'plugin::upload.content-api.findOne',
 ]);
@@ -49,10 +55,9 @@ export function flattenActions(map: ActionMap): Set<string> {
   );
 }
 
-/** Add defaults, preserving customization except for obsolete media read grants. */
-export async function applyDefaults(
+/** Add defaults, preserving customization except for obsolete read grants. */
+export async function applyPermissions(
   store: DefaultsStore,
-  configuration: ConfigurationEntry[],
   preset: PermissionsPreset,
   log: (message: string) => void = console.log
 ) {
@@ -83,23 +88,12 @@ export async function applyDefaults(
     plans.push({ role, actions: available });
   }
 
-  let settingsCreated = 0;
   let permissionsCreated = 0;
   let permissionsRemoved = 0;
-  for (const entry of configuration) {
-    const plugin = entry.key.match(/::plugin::([^.]+)\./)?.[1];
-    if (plugin && !store.hasPlugin(plugin)) {
-      skipped.add(plugin);
-      continue;
-    }
-    if (await store.hasConfiguration(entry.key)) continue;
-    await store.addConfiguration(entry);
-    settingsCreated += 1;
-  }
   for (const { role, actions } of plans) {
     const obsoleteActions = role.permissions
       .map(({ action }) => action)
-      .filter((action) => mediaReadActions.has(action));
+      .filter((action) => obsoleteReadActions.has(action));
     if (obsoleteActions.length > 0) {
       const { count } = await store.removePermissions(role.id, obsoleteActions);
       permissionsRemoved += count;
@@ -113,7 +107,24 @@ export async function applyDefaults(
   }
   for (const plugin of skipped) log(`Skipped disabled plugin: ${plugin}`);
   log(
-    `Project defaults: ${settingsCreated} settings and ${permissionsCreated} permissions added; ${permissionsRemoved} obsolete media read permissions removed; other existing values kept.`
+    `Project defaults: ${permissionsCreated} permissions added; ${permissionsRemoved} obsolete read permissions removed; other existing values kept.`
   );
-  return { settingsCreated, permissionsCreated, permissionsRemoved };
+  return { permissionsCreated, permissionsRemoved };
+}
+
+export async function importMissingViews(
+  store: ViewStore,
+  configuration: ConfigurationEntry[],
+  log = console.log
+) {
+  for (const entry of configuration) {
+    const plugin = entry.key.match(/::plugin::([^.]+)\./)?.[1];
+    if (plugin && !store.hasPlugin(plugin)) {
+      log(`Skipped disabled plugin: ${plugin}`);
+      continue;
+    }
+    if (await store.hasConfiguration(entry.key)) continue;
+    await store.addConfiguration(entry);
+    log(`Imported view: ${entry.key}`);
+  }
 }

@@ -41,7 +41,8 @@ Optional for maps/geolocation: a Mapbox account/API token.
 With Docker Engine/Desktop and Docker Compose installed, start the complete development environment:
 
 ```bash
-docker compose up --build
+docker compose run --rm --build app pnpm --filter @depot/strapi setup:defaults
+docker compose up
 ```
 
 - Frontend: http://127.0.0.1:3000
@@ -52,22 +53,19 @@ See [Docker development](docs/DOCKER.md) for details and [Installation and Strap
 
 ### Development without Docker
 
-1) Install dependencies
-```
-pnpm install
+Prepare the environment and install dependencies:
+
+```bash
+pnpm setup:env
+pnpm install --frozen-lockfile
 ```
 
-2) Copy `.env` from `.env.example` in the repository root and set required values.
+Set the database connection in `.env` and create the database as described in [Installation and Strapi setup](docs/INSTALL.md). Before the first server start, initialize the database:
 
-Alternatively, run `pnpm setup:env` to create the file and generate its missing secrets. Follow [Installation and Strapi setup](docs/INSTALL.md) for database, builds, permissions and content.
-
-3) Development
-- Start backend and frontend in parallel:
-```
+```bash
+pnpm setup:strapi
 pnpm dev
 ```
-  - Strapi: http://127.0.0.1:1337 (admin at /admin)
-  - Nuxt:   http://127.0.0.1:3000
 
 Alternatively in separate terminals:
 ```
@@ -75,7 +73,7 @@ pnpm --filter @depot/strapi dev
 pnpm --filter @depot/nuxt dev
 ```
 
-4) Production
+### Production
 ```
 pnpm build
 # Then run

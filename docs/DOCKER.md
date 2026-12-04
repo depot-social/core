@@ -7,10 +7,11 @@ This environment runs the complete project locally: Strapi and Nuxt share one No
 Run from the repository root:
 
 ```bash
-docker compose up --build
+docker compose run --rm --build app pnpm --filter @depot/strapi setup:defaults
+docker compose up
 ```
 
-The first start downloads dependencies and builds the shared package and local plugins. Nuxt starts after Strapi responds to its health endpoint. No host-side `pnpm install` or `.env` is required.
+The one-off setup starts MySQL and Mailpit and imports the project defaults. Subsequent starts only need `docker compose up`. The app entrypoint downloads dependencies and builds the shared package and local plugins. Nuxt starts after Strapi responds to its health endpoint. No host-side `pnpm install` or `.env` is required.
 
 | Service | Address |
 | --- | --- |
@@ -21,11 +22,11 @@ The first start downloads dependencies and builds the shared package and local p
 | MySQL from the host | `127.0.0.1:3307` |
 | SMTP from the host | `127.0.0.1:1025` |
 
-For first-time application setup, follow [Installation and Strapi setup](INSTALL.md). A running server does not create an administrator, project permissions or website content automatically.
+For first-time application setup, follow [Installation and Strapi setup](INSTALL.md). Create the admin account after the first import. Provision the private Nuxt read token separately as described in the installation guide.
 
 ## Configuration
 
-`.env.docker` contains shared, local-only defaults. Compose injects these values and mounts this file read-only as `/workspace/.env.docker`. `DEPOT_ENV_FILE=../../.env.docker` selects it in the Strapi and Nuxt scripts, instead of their default `../../.env`. Your host `.env` is not modified or used by the application container, and no placeholder `.env` is created on the host.
+`.env.docker` contains shared, local-only defaults. Compose injects these values and mounts this file read-only as `/workspace/.env.docker`. `DEPOT_ENV_FILE=../../.env.docker` selects it in the Strapi and Nuxt scripts, instead of their default `../../.env`. Compose forwards `NUXT_STRAPI_READ_TOKEN` from the shell or the ignored root `.env` to Nuxt. Keep its value out of the tracked `.env.docker`. Recreate the app container after setting it.
 
 Internal connections use `mysql:3306` and `mailpit:1025`. Strapi and Nuxt share the app container, so `http://127.0.0.1:1337` works both for server-side frontend requests and in your browser. `NUXT_PORT=3000` takes precedence over Strapi's `PORT=1337`.
 
@@ -70,7 +71,7 @@ The Docker environment already supplies the environment values, so skip `setup:e
 
 ```bash
 docker compose stop app
-docker compose run --rm app pnpm setup:strapi
+docker compose run --rm app pnpm --filter @depot/strapi setup:defaults
 docker compose up -d app
 ```
 
@@ -92,7 +93,8 @@ To deliberately reset **all Docker data for this Compose project**, including My
 
 ```bash
 docker compose down --volumes
-docker compose up --build
+docker compose run --rm --build app pnpm --filter @depot/strapi setup:defaults
+docker compose up
 ```
 
 This does not remove bind-mounted uploads or generated files. Preserve any data you need before resetting volumes.
