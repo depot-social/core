@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_single_type_blocks_icon_links",
+  "info": {
+    "displayName": "IconLink",
+    "icon": "link",
+    "description": "Link with icon. Icon: Lucide icon name, e.g. landmark, archive, calendar (https://lucide.dev/icons)"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "icon": {
+      "type": "string"
+    }
+  }
+}

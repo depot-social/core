@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_single_type_blocks_link_list_sections",
+  "info": {
+    "displayName": "LinkListSection",
+    "icon": "apps",
+    "description": "Section with headline, text, a grid of icon links and an optional button"
+  },
+  "options": {},
+  "attributes": {
+    "headline": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "links": {
+      "type": "component",
+      "component": "single-type-blocks.icon-link",
+      "repeatable": true
+    },
+    "callToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    }
+  }
+}

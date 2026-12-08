@@ -3,7 +3,7 @@
   "info": {
     "displayName": "faqs",
     "icon": "question",
-    "description": "FAQ section with label, headline and reusable FAQ entries"
+    "description": "FAQ section with label, headline, reusable FAQ entries and optional button"
   },
   "options": {},
   "attributes": {
@@ -22,6 +22,11 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::color.color"
+    },
+    "callToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
     }
   }
 }

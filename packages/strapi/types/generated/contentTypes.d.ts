@@ -529,6 +529,48 @@ export interface ApiAvailabilityAvailability
   };
 }
 
+export interface ApiBerlinHomepageBerlinHomepage
+  extends Struct.SingleTypeSchema {
+  collectionName: 'berlin_homepages';
+  info: {
+    description: 'Start page of the Berlin instances: header and flexible sections';
+    displayName: 'Berlin Homepage';
+    pluralName: 'berlin-homepages';
+    singularName: 'berlin-homepage';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    header: Schema.Attribute.Component<
+      'single-type-blocks.berlin-homepage-header',
+      false
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::berlin-homepage.berlin-homepage'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.DynamicZone<
+      [
+        'single-type-blocks.resources-section',
+        'single-type-blocks.promotion-section',
+        'single-type-blocks.link-list-section',
+        'single-type-blocks.faqs',
+      ]
+    >;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiBookingBooking extends Struct.CollectionTypeSchema {
   collectionName: 'bookings';
   info: {
@@ -1974,6 +2016,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::attribute.attribute': ApiAttributeAttribute;
       'api::availability.availability': ApiAvailabilityAvailability;
+      'api::berlin-homepage.berlin-homepage': ApiBerlinHomepageBerlinHomepage;
       'api::booking.booking': ApiBookingBooking;
       'api::category.category': ApiCategoryCategory;
       'api::color.color': ApiColorColor;

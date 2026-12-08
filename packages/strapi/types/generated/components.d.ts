@@ -251,6 +251,44 @@ export interface SingleTypeBlocksAccordionBlock extends Struct.ComponentSchema {
   };
 }
 
+export interface SingleTypeBlocksBerlinHomepageHeader
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_berlin_homepage_headers';
+  info: {
+    description: 'Header for the Berlin homepage: image, optional label, headline, subline, background color and two teaser columns (headline, text, button, text link)';
+    displayName: 'BerlinHomepageHeader';
+    icon: 'picture';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    headline: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    imageDescription: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    subline: Schema.Attribute.Text;
+    teaserOneCallToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserOneHeadline: Schema.Attribute.String;
+    teaserOneLink: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserOneText: Schema.Attribute.Text;
+    teaserTwoCallToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserTwoHeadline: Schema.Attribute.String;
+    teaserTwoLink: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserTwoText: Schema.Attribute.Text;
+  };
+}
+
 export interface SingleTypeBlocksCallToAction extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_call_to_actions';
   info: {
@@ -312,15 +350,52 @@ export interface SingleTypeBlocksEditorialPageHeader
 export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_faqs';
   info: {
-    description: 'FAQ section with label, headline and reusable FAQ entries';
+    description: 'FAQ section with label, headline, reusable FAQ entries and optional button';
     displayName: 'faqs';
     icon: 'question';
   };
   attributes: {
     backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
     faqs: Schema.Attribute.Relation<'oneToMany', 'api::faq.faq'>;
     headline: Schema.Attribute.String;
     label: Schema.Attribute.String;
+  };
+}
+
+export interface SingleTypeBlocksIconLink extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_icon_links';
+  info: {
+    description: 'Link with icon. Icon: Lucide icon name, e.g. landmark, archive, calendar (https://lucide.dev/icons)';
+    displayName: 'IconLink';
+    icon: 'link';
+  };
+  attributes: {
+    icon: Schema.Attribute.String;
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SingleTypeBlocksLinkListSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_link_list_sections';
+  info: {
+    description: 'Section with headline, text, a grid of icon links and an optional button';
+    displayName: 'LinkListSection';
+    icon: 'apps';
+  };
+  attributes: {
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    description: Schema.Attribute.Text;
+    headline: Schema.Attribute.String;
+    links: Schema.Attribute.Component<'single-type-blocks.icon-link', true>;
   };
 }
 
@@ -364,6 +439,39 @@ export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
   };
 }
 
+export interface SingleTypeBlocksPromotionSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_promotion_sections';
+  info: {
+    description: 'Colored teaser section with headline, text, button and illustration';
+    displayName: 'PromotionSection';
+    icon: 'star';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    description: Schema.Attribute.Text;
+    headline: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface SingleTypeBlocksResourcesSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_resources_sections';
+  info: {
+    description: 'Room search with filters, result list and map. Anchor: #raeume';
+    displayName: 'ResourcesSection';
+    icon: 'search';
+  };
+  attributes: {
+    headline: Schema.Attribute.String;
+  };
+}
+
 export interface SingleTypeBlocksTextSection extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_text_sections';
   info: {
@@ -399,12 +507,17 @@ declare module '@strapi/strapi' {
       'shared.seo': SharedSeo;
       'single-type-blocks.accordion': SingleTypeBlocksAccordion;
       'single-type-blocks.accordion-block': SingleTypeBlocksAccordionBlock;
+      'single-type-blocks.berlin-homepage-header': SingleTypeBlocksBerlinHomepageHeader;
       'single-type-blocks.call-to-action': SingleTypeBlocksCallToAction;
       'single-type-blocks.collapsible-section': SingleTypeBlocksCollapsibleSection;
       'single-type-blocks.editorial-page-header': SingleTypeBlocksEditorialPageHeader;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
+      'single-type-blocks.icon-link': SingleTypeBlocksIconLink;
+      'single-type-blocks.link-list-section': SingleTypeBlocksLinkListSection;
       'single-type-blocks.meta-page-header': SingleTypeBlocksMetaPageHeader;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;
+      'single-type-blocks.promotion-section': SingleTypeBlocksPromotionSection;
+      'single-type-blocks.resources-section': SingleTypeBlocksResourcesSection;
       'single-type-blocks.text-section': SingleTypeBlocksTextSection;
     }
   }

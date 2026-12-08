@@ -1,0 +1,35 @@
+{
+  "kind": "singleType",
+  "collectionName": "berlin_homepages",
+  "info": {
+    "singularName": "berlin-homepage",
+    "pluralName": "berlin-homepages",
+    "displayName": "Berlin Homepage",
+    "description": "Start page of the Berlin instances: header and flexible sections"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "header": {
+      "type": "component",
+      "component": "single-type-blocks.berlin-homepage-header",
+      "repeatable": false
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "single-type-blocks.resources-section",
+        "single-type-blocks.promotion-section",
+        "single-type-blocks.link-list-section",
+        "single-type-blocks.faqs"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}
