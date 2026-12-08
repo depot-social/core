@@ -3,6 +3,8 @@ import type { Resource, SingleTypePage, EditorialPage } from '@depot/shared';
 const NUXT_LAYERS = process.env.NUXT_LAYERS ?? '';
 const extendNuxtLayers = NUXT_LAYERS.split(',').map((layer) => layer.trim());
 
+const IS_PROD = process.env.NODE_ENV === 'production';
+
 const resourceBasePath = '/raeume';
 
 export default defineNuxtConfig({
@@ -67,11 +69,15 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    routeRules: {
-      '/': {
-        redirect: resourceBasePath,
-      },
-    },
+    // Redirect the start page in production only, so the homepage can be
+    // developed locally. @todo remove once the homepage goes live.
+    routeRules: IS_PROD
+      ? {
+          '/': {
+            redirect: resourceBasePath,
+          },
+        }
+      : {},
   },
 
   hooks: {

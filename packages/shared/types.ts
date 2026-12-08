@@ -569,6 +569,83 @@ export interface StrapiLoginResponse {
 }
 
 // Strapi single types
+export enum BerlinHomepageSectionComponent {
+  RESOURCES_SECTION = 'single-type-blocks.resources-section',
+  PROMOTION_SECTION = 'single-type-blocks.promotion-section',
+  LINK_LIST_SECTION = 'single-type-blocks.link-list-section',
+  FAQS = 'single-type-blocks.faqs',
+}
+
+export interface BerlinHomepageHeader {
+  id: number;
+  image?: UploadedImage | null;
+  /** Used as alt text fallback */
+  imageDescription?: string | null;
+  label?: string | null;
+  headline: string;
+  subline?: string | null;
+  backgroundColor?: Color | null;
+  teaserOneHeadline?: string | null;
+  teaserOneText?: string | null;
+  teaserOneCallToAction?: EditorialPageCallToAction | null;
+  teaserOneLink?: EditorialPageCallToAction | null;
+  teaserTwoHeadline?: string | null;
+  teaserTwoText?: string | null;
+  teaserTwoCallToAction?: EditorialPageCallToAction | null;
+  teaserTwoLink?: EditorialPageCallToAction | null;
+}
+
+export interface BerlinHomepageResourcesSection {
+  __component: BerlinHomepageSectionComponent.RESOURCES_SECTION;
+  id: number;
+  headline?: string | null;
+}
+
+export interface BerlinHomepagePromotionSection {
+  __component: BerlinHomepageSectionComponent.PROMOTION_SECTION;
+  id: number;
+  headline: string;
+  description?: string | null;
+  image?: UploadedImage | null;
+  backgroundColor?: Color | null;
+  callToAction?: EditorialPageCallToAction | null;
+}
+
+export interface IconLink {
+  id: number;
+  text: string;
+  url: string;
+  /** Lucide icon name, e.g. "landmark" */
+  icon?: string | null;
+}
+
+export interface BerlinHomepageLinkListSection {
+  __component: BerlinHomepageSectionComponent.LINK_LIST_SECTION;
+  id: number;
+  headline?: string | null;
+  description?: string | null;
+  links?: IconLink[];
+  callToAction?: EditorialPageCallToAction | null;
+}
+
+export interface BerlinHomepageFaqsSection
+  extends Omit<EditorialPageFaqsSection, '__component'> {
+  __component: BerlinHomepageSectionComponent.FAQS;
+}
+
+export type BerlinHomepageSection =
+  | BerlinHomepageResourcesSection
+  | BerlinHomepagePromotionSection
+  | BerlinHomepageLinkListSection
+  | BerlinHomepageFaqsSection;
+
+export interface SingleTypeBerlinHomepage extends StrapiBaseEntity {
+  publishedAt: string;
+  header?: BerlinHomepageHeader | null;
+  sections?: BerlinHomepageSection[];
+  seo?: StrapiSEO;
+}
+
 export interface SingleTypeHomepage {
   createdAt: string;
   updatedAt: string;
@@ -708,6 +785,7 @@ export interface EditorialPageFaqsSection {
   headline?: string | null;
   faqs?: FAQ[];
   backgroundColor?: Color | null;
+  callToAction?: EditorialPageCallToAction | null;
 }
 
 export interface EditorialPageCollapsibleSection {

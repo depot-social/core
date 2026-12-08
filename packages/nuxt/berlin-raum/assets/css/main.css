@@ -399,3 +399,20 @@ textarea:focus,
     @apply py-1 text-base md:text-[20px] font-light leading-relaxed;
   }
 }
+
+/* Homepage: typography measured from the design at ~1550px viewport */
+.home-title {
+  @apply text-[40px] sm:text-[52px] xl:text-[62px] font-bold tracking-[-0.01em] leading-[1.2] mt-0 mb-0;
+}
+
+.home-lead {
+  @apply text-base md:text-lg font-normal leading-[1.65];
+}
+
+.home-teaser-title {
+  @apply text-2lg font-bold tracking-[-0.01em] leading-tight mt-0 mb-0;
+}
+
+.home-section-title {
+  @apply text-[28px] md:text-xl font-bold tracking-[-0.01em] leading-tight mt-0 mb-0;
+}

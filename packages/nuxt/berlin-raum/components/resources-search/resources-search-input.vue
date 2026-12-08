@@ -8,6 +8,10 @@
       type="text"
       :placeholder="$t('berlin_discoverResources')"
       class="resources-search-input"
+      :class="
+        variant === 'outline' &&
+        'h-12! pl-11! text-base! md:text-base! font-normal! border-2! border-[#9B9B9B]! rounded-md! shadow-none! box-border!'
+      "
       :value="query"
       @input="onInput"
       @focus="$emit('focus')"
@@ -21,6 +25,7 @@
       viewBox="0 0 28 28"
       fill="none"
       class="absolute top-1/2 translate-y-[-50%] left-4"
+      :class="variant === 'outline' && 'size-4 opacity-60'"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
@@ -46,9 +51,11 @@ import { ref, watch } from 'vue';
 
 interface Props {
   query: string;
+  /** "outline": white field with grey border (homepage) */
+  variant?: 'default' | 'outline';
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { variant: 'default' });
 const emit = defineEmits<{
   (e: 'change-query', value: string): void;
   (e: 'focus'): void;

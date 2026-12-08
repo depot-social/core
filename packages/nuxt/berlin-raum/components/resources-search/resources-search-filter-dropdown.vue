@@ -1,15 +1,23 @@
 <template>
   <div
     ref="dropdownRef"
-    class="w-full relative inline-block rounded-lg border-2 border-black"
+    class="w-full relative inline-block border-2"
     :class="{
+      'rounded-lg border-black': variant === 'default',
+      'dropdown-outline rounded-md border-[#9B9B9B] bg-white':
+        variant === 'outline',
       active: isOpen,
       'rounded-b-none border-b-transparent': isOpen,
       'bg-transparent!': !isOpen,
     }"
   >
     <button
-      class="dropdown-toggle whitespace-nowrap rounded-lg user-select-none w-full px-4 py-2.5 text-left text-lg md:text-2lg font-medium"
+      class="dropdown-toggle whitespace-nowrap rounded-lg user-select-none w-full px-4 text-left"
+      :class="
+        variant === 'outline'
+          ? 'h-11 pr-10 text-base font-normal'
+          : 'py-2.5 text-lg md:text-2lg font-medium'
+      "
       type="button"
       :aria-expanded="isOpen"
       :aria-haspopup="true"
@@ -25,7 +33,9 @@
       role="group"
       :aria-label="`${placeholder} options`"
       :class="{
-        'border-2 border-black border-t-0 rounded-b-lg': isOpen,
+        'border-2 border-t-0 rounded-b-lg': isOpen,
+        'border-black': variant === 'default',
+        'border-[#9B9B9B]': variant === 'outline',
       }"
     >
       <label
@@ -85,6 +95,8 @@ interface Props {
   valueAttribute?: string;
   multiple?: boolean;
   bgColor?: string;
+  /** "outline": white field with grey border (homepage) */
+  variant?: 'default' | 'outline';
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -93,6 +105,7 @@ const props = withDefaults(defineProps<Props>(), {
   valueAttribute: 'value',
   multiple: true,
   bgColor: 'bg-white',
+  variant: 'default',
 });
 
 const emit = defineEmits<{
@@ -305,6 +318,27 @@ onBeforeUnmount(() => {
 
 .active .dropdown-toggle::after {
   transform: rotate(90deg) scale(0.65);
+}
+
+/* Outline variant: chevron instead of triangle */
+.dropdown-outline .dropdown-toggle::after {
+  top: 50%;
+  right: 1.1rem;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background-color: transparent;
+  border-width: 0 2px 2px 0;
+  border-color: black;
+  transform: rotate(-45deg);
+}
+
+.dropdown-outline.active .dropdown-toggle::after {
+  transform: rotate(45deg);
+}
+
+.dropdown-outline .form-control {
+  @apply text-base font-normal;
 }
 
 .reset-button {

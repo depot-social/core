@@ -1,5 +1,7 @@
 import type { Resource, SingleTypePage, EditorialPage } from '@depot/shared';
 
+const IS_PROD = process.env.NODE_ENV === 'production';
+
 const resourceBasePath = '/ressourcen';
 
 // @todo: add missing translated paths eg: user, bookings etc.
@@ -56,11 +58,15 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    routeRules: {
-      '/': {
-        redirect: resourceBasePath,
-      },
-    },
+    // Redirect the start page in production only, so the homepage can be
+    // developed locally. @todo remove once the homepage goes live.
+    routeRules: IS_PROD
+      ? {
+          '/': {
+            redirect: resourceBasePath,
+          },
+        }
+      : {},
   },
 
   hooks: {
