@@ -23,6 +23,16 @@
       "type": "component",
       "component": "single-type-blocks.call-to-action",
       "repeatable": false
+    },
+    "backgroundColor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["sidebar", "fullWidth"],
+      "default": "sidebar"
     }
   }
 }

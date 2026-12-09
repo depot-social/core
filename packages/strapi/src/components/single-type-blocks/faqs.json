@@ -22,6 +22,11 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::color.color"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["sidebar", "fullWidth"],
+      "default": "sidebar"
     }
   }
 }

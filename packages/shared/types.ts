@@ -691,6 +691,13 @@ export enum EditorialPageSectionComponent {
   COLLAPSIBLE_SECTION = 'single-type-blocks.collapsible-section',
 }
 
+/**
+ * Section layout on meta pages: "sidebar" shows intro and call to action of a
+ * text section in a left column, "fullWidth" spans the whole content width.
+ * Editorial pages ignore it.
+ */
+export type EditorialPageSectionLayout = 'sidebar' | 'fullWidth';
+
 export interface EditorialPageTextSection {
   __component: EditorialPageSectionComponent.TEXT_SECTION;
   id: number;
@@ -699,6 +706,9 @@ export interface EditorialPageTextSection {
   intro?: string | null;
   content?: string | null;
   callToAction?: EditorialPageCallToAction | null;
+  /** Only used on full width sections of meta pages */
+  backgroundColor?: Color | null;
+  layout?: EditorialPageSectionLayout | null;
 }
 
 export interface EditorialPageFaqsSection {
@@ -708,6 +718,7 @@ export interface EditorialPageFaqsSection {
   headline?: string | null;
   faqs?: FAQ[];
   backgroundColor?: Color | null;
+  layout?: EditorialPageSectionLayout | null;
 }
 
 export interface EditorialPageCollapsibleSection {
@@ -717,6 +728,9 @@ export interface EditorialPageCollapsibleSection {
   content?: string | null;
   columns?: 'one' | 'two' | null;
   defaultOpen?: boolean | null;
+  /** Only used on full width sections of meta pages */
+  backgroundColor?: Color | null;
+  layout?: EditorialPageSectionLayout | null;
 }
 
 export type EditorialPageSection =
@@ -751,13 +765,9 @@ export type MetaPageIcon =
 
 export interface MetaPageHeader {
   id: number;
-  image?: UploadedImage | null;
-  /** Shown below the image and used as alt text fallback */
-  imageDescription?: string | null;
-  label?: string | null;
   headline?: string | null;
+  /** Markdown */
   subline?: string | null;
-  copy?: string | null;
   badge?: string | null;
   callToAction?: EditorialPageCallToAction | null;
   backgroundColor?: Color | null;
