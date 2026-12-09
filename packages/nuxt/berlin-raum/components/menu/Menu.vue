@@ -106,7 +106,7 @@ const menuUi = {
   linkTrailingIcon: 'text-black',
   // Flex label centers the external link icon vertically next to the text
   linkLabel: 'inline-flex items-center gap-2',
-  linkLabelExternalIcon: 'size-5 text-black',
+  linkLabelExternalIcon: 'size-4.5 text-muted',
 };
 
 // Right column (engagiertes.berlin): larger leading icons, same link height as everywhere
