@@ -1,6 +1,6 @@
 <template>
   <BerlinEditorialPageContainer>
-    <USeparator :ui="{ border: 'border-black' }" class="mb-6 md:mb-8" />
+    <!-- <USeparator :ui="{ border: 'border-black' }" class="mb-6 md:mb-8" /> -->
 
     <BerlinEditorialPageLabel v-if="section.label">
       {{ section.label }}
@@ -13,26 +13,21 @@
       {{ section.headline }}
     </h2>
 
+    <p v-if="section.intro" class="editorial-page-lead whitespace-pre-line">
+      {{ section.intro }}
+    </p>
+
     <div
       v-if="contentHtml"
       class="editorial-page-richtext mt-6 md:mt-10"
       v-html="contentHtml"
     />
 
-    <div v-if="section.callToAction" class="mt-8 md:mt-10">
-      <BaseButton
-        rounded
-        :to="section.callToAction.url"
-        :target="isExternal ? '_blank' : undefined"
-        :trailing-icon="isExternal ? 'i-lucide-arrow-up-right' : undefined"
-      >
-        {{ section.callToAction.text }}
-      </BaseButton>
-
-      <p v-if="section.callToAction.hint" class="editorial-page-caption mt-3">
-        {{ section.callToAction.hint }}
-      </p>
-    </div>
+    <BerlinEditorialPageCallToAction
+      v-if="section.callToAction"
+      :call-to-action="section.callToAction"
+      class="mt-8 md:mt-10"
+    />
   </BerlinEditorialPageContainer>
 </template>
 
@@ -46,9 +41,5 @@ const props = defineProps<{
 
 const contentHtml = computed(() =>
   props.section.content ? marked(props.section.content) : ''
-);
-
-const isExternal = computed(() =>
-  /^https?:\/\//.test(props.section.callToAction?.url ?? '')
 );
 </script>
