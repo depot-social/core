@@ -399,3 +399,49 @@ textarea:focus,
     @apply py-1 text-base md:text-[20px] font-light leading-relaxed;
   }
 }
+
+/* Rich text on meta pages (markdown from Strapi): compact document style */
+.meta-page-richtext {
+  & p,
+  & li {
+    @apply text-base font-normal leading-relaxed;
+  }
+
+  & p + p {
+    @apply mt-4;
+  }
+
+  & a {
+    @apply font-semibold text-black underline underline-offset-2;
+  }
+
+  & strong {
+    @apply font-semibold;
+  }
+
+  & h3,
+  & h4 {
+    @apply text-lg font-bold leading-snug mt-8 mb-3;
+  }
+
+  & ul {
+    @apply list-disc pl-6 marker:text-black;
+  }
+
+  & ol {
+    @apply list-decimal pl-6;
+  }
+
+  & * + ul,
+  & * + ol {
+    @apply mt-4;
+  }
+
+  & li {
+    @apply pl-1;
+  }
+
+  & li + li {
+    @apply mt-2;
+  }
+}
