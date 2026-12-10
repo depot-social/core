@@ -777,6 +777,8 @@ export interface MetaPage extends StrapiBaseEntity {
   title: string;
   slug: string;
   icon?: MetaPageIcon | null;
+  /** Hides the page from the "Weitere Themen" cards on other meta pages */
+  hideInTopics?: boolean | null;
   header?: MetaPageHeader | null;
   sections?: EditorialPageSection[];
   publishedAt: string;

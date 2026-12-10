@@ -58,8 +58,8 @@ import type { MetaPage } from '@depot/shared';
 import { marked } from 'marked';
 
 /**
- * "Weitere Themen": cards linking to all other meta pages, using their icon,
- * title, header subline and badge.
+ * "Weitere Themen": cards linking to other meta pages (except those flagged
+ * with hideInTopics), using their icon, title, header subline and badge.
  */
 const props = defineProps<{
   currentSlug: string;
@@ -70,6 +70,7 @@ const { find } = useStrapi();
 const { data } = await useAsyncData('meta-page-topics', () =>
   find<MetaPage>('meta-pages', {
     fields: ['title', 'slug', 'icon'],
+    filters: { hideInTopics: { $eq: false } },
     populate: { header: { fields: ['subline', 'badge'] } },
     sort: ['title:asc'],
     pagination: { pageSize: 100 },

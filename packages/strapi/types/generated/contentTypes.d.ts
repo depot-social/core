@@ -976,6 +976,13 @@ export interface ApiMetaPageMetaPage extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    hideInTopics: Schema.Attribute.Boolean &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<false>;
     icon: Schema.Attribute.Enumeration<
       [
         'file-text',
