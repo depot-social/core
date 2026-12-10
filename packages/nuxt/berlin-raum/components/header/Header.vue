@@ -20,10 +20,6 @@
     </NuxtLinkLocale>
 
     <div class="flex items-center gap-6 ml-auto">
-      <NuxtLink to="#faq" class="text-[16px] font-semibold no-underline">
-        FAQ
-      </NuxtLink>
-
       <BerlinHeaderLogin v-if="isEnabled('login')" />
       <BerlinMenu />
     </div>
