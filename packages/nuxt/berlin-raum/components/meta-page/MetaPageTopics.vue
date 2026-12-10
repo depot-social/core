@@ -80,9 +80,12 @@ const { data } = await useAsyncData('meta-page-topics', () =>
 const sublineHtml = (subline: string) =>
   marked(subline, { async: false, breaks: true }).replace(/<\/?a\b[^>]*>/g, '');
 
+/** At most three cards, the current page excluded */
+const MAX_TOPICS = 3;
+
 const topics = computed(() =>
-  ((data.value?.data ?? []) as MetaPage[]).filter(
-    (topic) => topic.slug !== props.currentSlug
-  )
+  ((data.value?.data ?? []) as MetaPage[])
+    .filter((topic) => topic.slug !== props.currentSlug)
+    .slice(0, MAX_TOPICS)
 );
 </script>
