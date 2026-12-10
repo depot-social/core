@@ -12,9 +12,7 @@
         </svg>
 
         <span class="text-2lg font-normal">
-          raum.<span class="font-semibold hidden sm:inline"
-            >engagiertes.berlin</span
-          >
+          raum.<span class="font-semibold">engagiertes.berlin</span>
         </span>
       </div>
     </NuxtLinkLocale>

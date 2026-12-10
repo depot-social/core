@@ -11,12 +11,12 @@
     <section
       v-for="section in sections"
       :key="`${section.__component}-${section.id}`"
-      class="group grid gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-24 pt-9 first:pt-14 lg:pt-0 lg:first:pt-0"
+      class="group grid grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-24 pt-0"
     >
       <aside v-if="hasAside(section)">
         <p
           v-if="section.intro"
-          class="max-w-[400px] font-normal! leading-relaxed! whitespace-pre-line"
+          class="lg:max-w-[400px] font-normal! leading-relaxed! whitespace-pre-line"
         >
           {{ section.intro }}
         </p>
