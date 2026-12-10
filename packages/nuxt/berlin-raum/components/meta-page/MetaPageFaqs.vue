@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <BerlinMetaPageSectionLayout :section="section">
     <BerlinEditorialPageLabel v-if="section.label" class="mb-3">
       {{ section.label }}
     </BerlinEditorialPageLabel>
@@ -23,7 +23,7 @@
         <div class="meta-page-richtext" v-html="item.content" />
       </template>
     </UAccordion>
-  </div>
+  </BerlinMetaPageSectionLayout>
 </template>
 
 <script setup lang="ts">

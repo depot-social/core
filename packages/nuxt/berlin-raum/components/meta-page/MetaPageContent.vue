@@ -7,7 +7,7 @@
 
     <BerlinMetaPageSections
       :sections="metaPage.sections ?? []"
-      class="px-4 sm:px-6 lg:px-14 pt-12 space-y-12 pb-16 md:pb-24"
+      class="px-4 sm:px-6 lg:px-14 pt-12 space-y-5 pb-16 md:pb-24"
     />
 
     <BerlinMetaPageTopics :current-slug="metaPage.slug" />

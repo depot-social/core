@@ -444,4 +444,9 @@ textarea:focus,
   & li + li {
     @apply mt-2;
   }
+
+  /* No top margin above the first element, e.g. a leading heading */
+  & > :first-child {
+    @apply mt-0;
+  }
 }
