@@ -6,7 +6,12 @@
       :target="isExternal ? '_blank' : undefined"
       :trailing-icon="trailingIcon"
       :size="size === 'lg' ? 'xl' : undefined"
-      :class="size === 'lg' && 'px-7 py-3.5 text-lg font-semibold'"
+      class="w-auto max-w-full text-left text-pretty"
+      :class="
+        size === 'lg'
+          ? 'px-7 py-3.5 text-lg/[1.3] font-semibold'
+          : 'leading-[1.3]'
+      "
     >
       {{ callToAction.text }}
     </BaseButton>

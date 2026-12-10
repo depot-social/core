@@ -120,8 +120,8 @@ const menuUi = {
   link: 'px-0 py-2 text-base text-black hover:text-black/70 before:hidden',
   linkLeadingIcon: 'text-black',
   linkTrailingIcon: 'text-black',
-  // Flex label centers the external link icon vertically next to the text
-  linkLabel: 'inline-flex items-center gap-2',
+  linkLabel:
+    'inline-flex items-center gap-2 whitespace-normal overflow-visible text-left',
   linkLabelExternalIcon: 'size-4.5 text-muted',
 };
 
