@@ -1,5 +1,5 @@
 <template>
-  <BerlinMetaPageSectionLayout :section="section">
+  <BerlinMetaPageSectionLayout :section="section" hide-divider>
     <BerlinEditorialPageLabel v-if="section.label" class="mb-3">
       {{ section.label }}
     </BerlinEditorialPageLabel>

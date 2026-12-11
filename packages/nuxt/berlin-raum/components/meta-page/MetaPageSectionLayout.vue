@@ -13,11 +13,10 @@
     </aside>
 
     <div
-      :class="
-        fullWidth
-          ? 'lg:col-span-2'
-          : 'lg:col-start-2 lg:border-t lg:border-gray-200'
-      "
+      :class="[
+        fullWidth ? 'lg:col-span-2' : 'lg:col-start-2',
+        !fullWidth && !hideDivider && 'border-t border-gray-200',
+      ]"
     >
       <div
         :class="backgroundColor && 'rounded-[20px] p-7 md:p-10'"
@@ -38,6 +37,8 @@ import type { EditorialPageSection } from '@depot/shared';
  */
 const props = defineProps<{
   section: Pick<EditorialPageSection, 'layout' | 'backgroundColor'>;
+  /** Drop the divider line above the content, e.g. for the FAQs */
+  hideDivider?: boolean;
 }>();
 
 const fullWidth = computed(() => props.section.layout === 'fullWidth');
