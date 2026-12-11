@@ -335,11 +335,11 @@ textarea:focus,
 }
 
 .editorial-page-title {
-  @apply text-[42px] sm:text-[62px] md:text-[96px] xl:text-[120px] font-bold tracking-tight leading-[0.95] mt-6 md:mt-10;
+  @apply text-[42px] sm:text-[62px] md:text-[96px] xl:text-[120px] font-bold tracking-tight leading-[1.15] mt-4;
 }
 
 .editorial-page-lead {
-  @apply text-lg md:text-2lg font-normal leading-relaxed mt-6 md:mt-10 max-w-3xl;
+  @apply text-2lg md:text-xl font-normal leading-relaxed mt-6 md:mt-10 max-w-4xl;
 
   /* Subline is markdown from Strapi */
   & p {
@@ -356,7 +356,7 @@ textarea:focus,
 }
 
 .editorial-page-headline {
-  @apply text-[36px] md:text-[56px] xl:text-[72px] font-bold tracking-tight leading-[1.05] mt-6 md:mt-8 mb-0;
+  @apply text-[36px] md:text-[56px] xl:text-[72px] font-bold tracking-tight leading-[1.05] mt-4 mb-0;
 }
 
 /* Rich text on editorial pages (markdown from Strapi) */

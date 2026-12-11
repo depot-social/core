@@ -8,7 +8,6 @@
     <BerlinEditorialPageSections
       v-if="editorialPage.sections?.length"
       :sections="editorialPage.sections"
-      class="mt-16 md:mt-28"
     />
   </div>
 </template>

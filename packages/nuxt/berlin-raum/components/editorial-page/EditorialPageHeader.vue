@@ -17,7 +17,7 @@
 
     <BerlinEditorialPageContainer
       v-if="header.label || header.headline || header.subline"
-      class="pt-12 md:pt-20"
+      class="py-12 md:py-16"
     >
       <BerlinEditorialPageLabel v-if="header.label">
         {{ header.label }}
