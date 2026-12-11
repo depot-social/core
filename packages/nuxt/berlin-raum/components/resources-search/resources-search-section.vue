@@ -1,12 +1,6 @@
 <template>
   <div>
-    <BerlinPageHeader
-      v-if="variant === 'page'"
-      :header="pageHeader"
-      :fallback-headline="'Raum für\nEngagement'"
-      fallback-background-class="bg-very-bright-gray"
-      class="min-h-[500px] sm:min-h-[360px] md:min-h-[510px] xl:min-h-[560px]"
-    >
+    <BerlinHomeContainer class="pt-14 md:pt-20">
       <BerlinResourcesSearchFilters
         v-model:purposes="purposesValue"
         v-model:districts="districtsValue"
@@ -15,30 +9,8 @@
         :districts-options="districtsOptions"
         :accessibility-state-options="accessibilityStateOptions"
         :query="state.searchQuery"
-        @change-query="onChangeQuery"
-      />
-
-      <template #illustration>
-        <svg
-          class="m-auto h-[190px] md:h-[298px] lg:h-[340px] xl:h-[470px] aspect-[317/497]"
-          aria-hidden="true"
-        >
-          <use href="/illustrations/thumbs-up.svg#fragment" />
-        </svg>
-      </template>
-    </BerlinPageHeader>
-
-    <BerlinHomeContainer v-else class="pt-14 md:pt-20">
-      <h2 v-if="headline" class="home-section-title mb-6!">{{ headline }}</h2>
-
-      <BerlinResourcesSearchFilters
-        v-model:purposes="purposesValue"
-        v-model:districts="districtsValue"
-        v-model:accessibility="accessibilityStateValue"
-        :purposes-options="purposesOptions"
-        :districts-options="districtsOptions"
-        :accessibility-state-options="accessibilityStateOptions"
-        :query="state.searchQuery"
+        :headline="filtersHeadline"
+        :headline-tag="variant === 'page' ? 'h1' : 'h2'"
         variant="outline"
         @change-query="onChangeQuery"
       />
@@ -249,6 +221,17 @@ const { find } = useStrapi();
 
 const pageHeader =
   props.variant === 'page' ? await useResourcesSearchPageHeader() : null;
+
+// Homepage: headline of the Strapi section. Search page: headline of the
+// editable page header, with a translated fallback.
+const { t } = useI18n();
+const filtersHeadline = computed(
+  () =>
+    props.headline ??
+    (props.variant === 'page'
+      ? pageHeader?.headline ?? t('berlin_resources_index_headline')
+      : null)
+);
 
 const config = useRuntimeConfig();
 const route = useRoute();
