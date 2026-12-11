@@ -25,7 +25,7 @@
           >
             <UIcon
               v-if="link.icon"
-              :name="`i-lucide-${link.icon}`"
+              :name="`i-ph-${link.icon}`"
               class="size-5 shrink-0"
               aria-hidden="true"
             />

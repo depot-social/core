@@ -752,7 +752,15 @@ export type CallToActionIcon =
   | 'arrow-up-right'
   | 'download-simple'
   | 'envelope-simple'
-  | 'file-text';
+  | 'file-text'
+  | 'bank'
+  | 'selection'
+  | 'archive'
+  | 'certificate'
+  | 'student'
+  | 'trophy'
+  | 'calendar-dots'
+  | 'toolbox';
 
 export interface EditorialPageCallToAction {
   id: number;

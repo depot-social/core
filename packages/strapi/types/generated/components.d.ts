@@ -305,6 +305,14 @@ export interface SingleTypeBlocksCallToAction extends Struct.ComponentSchema {
         'download-simple',
         'envelope-simple',
         'file-text',
+        'bank',
+        'selection',
+        'archive',
+        'certificate',
+        'student',
+        'trophy',
+        'calendar-dots',
+        'toolbox',
       ]
     >;
     text: Schema.Attribute.String & Schema.Attribute.Required;
@@ -371,20 +379,6 @@ export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
   };
 }
 
-export interface SingleTypeBlocksIconLink extends Struct.ComponentSchema {
-  collectionName: 'components_single_type_blocks_icon_links';
-  info: {
-    description: 'Link with icon. Icon: Lucide icon name, e.g. landmark, archive, calendar (https://lucide.dev/icons)';
-    displayName: 'IconLink';
-    icon: 'link';
-  };
-  attributes: {
-    icon: Schema.Attribute.String;
-    text: Schema.Attribute.String & Schema.Attribute.Required;
-    url: Schema.Attribute.String & Schema.Attribute.Required;
-  };
-}
-
 export interface SingleTypeBlocksLinkListSection
   extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_link_list_sections';
@@ -400,7 +394,10 @@ export interface SingleTypeBlocksLinkListSection
     >;
     description: Schema.Attribute.Text;
     headline: Schema.Attribute.String;
-    links: Schema.Attribute.Component<'single-type-blocks.icon-link', true>;
+    links: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      true
+    >;
   };
 }
 
@@ -515,7 +512,6 @@ declare module '@strapi/strapi' {
       'single-type-blocks.collapsible-section': SingleTypeBlocksCollapsibleSection;
       'single-type-blocks.editorial-page-header': SingleTypeBlocksEditorialPageHeader;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
-      'single-type-blocks.icon-link': SingleTypeBlocksIconLink;
       'single-type-blocks.link-list-section': SingleTypeBlocksLinkListSection;
       'single-type-blocks.meta-page-header': SingleTypeBlocksMetaPageHeader;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;

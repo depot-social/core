@@ -15,7 +15,7 @@
     },
     "links": {
       "type": "component",
-      "component": "single-type-blocks.icon-link",
+      "component": "single-type-blocks.call-to-action",
       "repeatable": true
     },
     "callToAction": {
