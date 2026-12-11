@@ -1,7 +1,6 @@
 <template>
-  <div class="w-full px-6">
-    <div class="max-w-[1050px] mx-auto">
-      <slot />
-    </div>
+  <!-- Same content width as the meta pages and the footer -->
+  <div class="xl:container px-4 sm:px-6">
+    <slot />
   </div>
 </template>
