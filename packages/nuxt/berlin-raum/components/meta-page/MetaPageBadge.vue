@@ -1,6 +1,6 @@
 <template>
   <span
-    class="inline-flex items-center rounded-full bg-very-bright-gray text-slate-500 leading-tight"
+    class="inline-flex items-center rounded-full bg-very-bright-gray text-slate-700 leading-tight"
     :class="
       size === 'sm'
         ? 'px-3 py-1.5 text-[15px] font-normal'
