@@ -34,7 +34,6 @@
       </NuxtLink>
 
       <BerlinHeaderLogin v-if="isEnabled('login')" />
-      <BerlinMenu />
     </div>
   </header>
 </template>
