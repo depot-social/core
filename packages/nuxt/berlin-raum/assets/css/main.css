@@ -335,11 +335,11 @@ textarea:focus,
 }
 
 .editorial-page-title {
-  @apply text-[42px] sm:text-[62px] md:text-[96px] xl:text-[120px] font-bold tracking-tight leading-[0.95] mt-6 md:mt-10;
+  @apply text-[42px] sm:text-[62px] md:text-[96px] xl:text-[120px] font-bold tracking-tight leading-[1.15] mt-4;
 }
 
 .editorial-page-lead {
-  @apply text-lg md:text-2lg font-normal leading-relaxed mt-6 md:mt-10 max-w-3xl;
+  @apply text-2lg md:text-xl font-light leading-relaxed mt-6 md:mt-10 max-w-4xl;
 
   /* Subline is markdown from Strapi */
   & p {
@@ -356,17 +356,17 @@ textarea:focus,
 }
 
 .editorial-page-headline {
-  @apply text-[36px] md:text-[56px] xl:text-[72px] font-bold tracking-tight leading-[1.05] mt-6 md:mt-8 mb-0;
+  @apply text-[36px] md:text-[56px] xl:text-[72px] font-bold tracking-tight leading-[1.05] mt-4 mb-0;
 }
 
 /* Rich text on editorial pages (markdown from Strapi) */
 .editorial-page-richtext {
   & p {
-    @apply text-base md:text-[20px] font-light leading-relaxed;
+    @apply text-lg md:text-2lg font-normal leading-relaxed max-w-5xl text-balance;
   }
 
   & p + p {
-    @apply mt-4 md:mt-5;
+    @apply mt-4;
   }
 
   & a {
@@ -383,7 +383,7 @@ textarea:focus,
   }
 
   & ul > li {
-    @apply relative py-3 md:py-4 pl-11 border-b border-black/20 text-base md:text-[20px] font-light leading-snug;
+    @apply relative py-3 md:py-4 pl-11 border-b border-black/10 text-lg md:text-2lg font-normal leading-snug;
   }
 
   & ul > li::before {
@@ -415,4 +415,80 @@ textarea:focus,
 
 .home-section-title {
   @apply text-[28px] md:text-xl font-bold tracking-[-0.01em] leading-tight mt-0 mb-0;
+}
+
+/* Full width meta page section with a background color: colored panel */
+.section-emphasised {
+  @apply rounded-[20px] p-7 md:p-10;
+
+  .meta-page-richtext {
+    & p,
+    & li {
+      @apply text-2lg font-normal leading-relaxed;
+    }
+
+    & h3,
+    & h4 {
+      @apply text-xl font-bold leading-snug mb-3;
+    }
+  }
+}
+
+/* Rich text on meta pages (markdown from Strapi): compact document style */
+.meta-page-richtext {
+  & p,
+  & li {
+    @apply text-base font-normal leading-relaxed;
+  }
+
+  & p + p {
+    @apply mt-4;
+  }
+
+  & a {
+    @apply font-semibold text-black underline underline-offset-2;
+  }
+
+  & strong {
+    @apply font-semibold;
+  }
+
+  & > h2 {
+    @apply text-2lg font-bold;
+  }
+
+  & h3,
+  & h4 {
+    @apply text-lg font-bold leading-snug mt-8 mb-3;
+  }
+
+  & > hr {
+    @apply text-gray-300;
+  }
+
+  & ul {
+    @apply list-disc pl-6 marker:text-black;
+  }
+
+  & ol {
+    @apply list-decimal pl-6;
+  }
+
+  & * + ul,
+  & * + ol {
+    @apply mt-4;
+  }
+
+  & li {
+    @apply pl-1;
+  }
+
+  & li + li {
+    @apply mt-2;
+  }
+
+  /* No top margin above the first element, e.g. a leading heading */
+  & > :first-child {
+    @apply mt-0;
+  }
 }

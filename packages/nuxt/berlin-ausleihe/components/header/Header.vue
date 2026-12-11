@@ -19,7 +19,7 @@
       </div>
     </NuxtLinkLocale>
 
-    <div class="flex items-center gap-5 ml-auto">
+    <div class="flex items-center gap-6 ml-auto">
       <NuxtLink
         to="https://engagiertes.berlin"
         class="hidden sm:block text-[16px] font-light no-underline"
@@ -34,7 +34,6 @@
       </NuxtLink>
 
       <BerlinHeaderLogin v-if="isEnabled('login')" />
-      <BerlinMenu />
     </div>
   </header>
 </template>

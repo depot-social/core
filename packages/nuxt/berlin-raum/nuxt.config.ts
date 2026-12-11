@@ -1,4 +1,9 @@
-import type { Resource, SingleTypePage, EditorialPage } from '@depot/shared';
+import type {
+  Resource,
+  SingleTypePage,
+  EditorialPage,
+  MetaPage,
+} from '@depot/shared';
 
 const NUXT_LAYERS = process.env.NUXT_LAYERS ?? '';
 const extendNuxtLayers = NUXT_LAYERS.split(',').map((layer) => layer.trim());
@@ -103,6 +108,15 @@ export default defineNuxtConfig({
       for (const editorialPage of (editorialPageData ??
         []) as EditorialPage[]) {
         ctx.routes.add(`/${editorialPage.slug}`);
+      }
+
+      // Add meta pages
+      const { data: metaPageData } = await fetch(
+        `${process.env.PUBLIC_STRAPI_URL}/api/meta-pages`
+      ).then((res) => res.json());
+
+      for (const metaPage of (metaPageData ?? []) as MetaPage[]) {
+        ctx.routes.add(`/${metaPage.slug}`);
       }
 
       // Add resource pages

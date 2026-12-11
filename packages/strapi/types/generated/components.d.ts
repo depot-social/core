@@ -321,10 +321,13 @@ export interface SingleTypeBlocksCollapsibleSection
     icon: 'arrowDown';
   };
   attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
     columns: Schema.Attribute.Enumeration<['one', 'two']> &
       Schema.Attribute.DefaultTo<'one'>;
     content: Schema.Attribute.RichText;
     defaultOpen: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    layout: Schema.Attribute.Enumeration<['sidebar', 'fullWidth']> &
+      Schema.Attribute.DefaultTo<'sidebar'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -363,6 +366,8 @@ export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
     faqs: Schema.Attribute.Relation<'oneToMany', 'api::faq.faq'>;
     headline: Schema.Attribute.String;
     label: Schema.Attribute.String;
+    layout: Schema.Attribute.Enumeration<['sidebar', 'fullWidth']> &
+      Schema.Attribute.DefaultTo<'sidebar'>;
   };
 }
 
@@ -399,11 +404,10 @@ export interface SingleTypeBlocksLinkListSection
   };
 }
 
-export interface SingleTypeBlocksMetaPageHeader
-  extends Struct.ComponentSchema {
+export interface SingleTypeBlocksMetaPageHeader extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_meta_page_headers';
   info: {
-    description: 'Header for meta pages: image, label, headline, subline, copy, badge, call to action and background color';
+    description: 'Header for meta pages: headline, markdown subline, badge, call to action and background color';
     displayName: 'MetaPageHeader';
     icon: 'picture';
   };
@@ -414,12 +418,8 @@ export interface SingleTypeBlocksMetaPageHeader
       'single-type-blocks.call-to-action',
       false
     >;
-    copy: Schema.Attribute.Text;
     headline: Schema.Attribute.Text;
-    image: Schema.Attribute.Media<'images'>;
-    imageDescription: Schema.Attribute.String;
-    label: Schema.Attribute.String;
-    subline: Schema.Attribute.Text;
+    subline: Schema.Attribute.RichText;
   };
 }
 
@@ -480,6 +480,7 @@ export interface SingleTypeBlocksTextSection extends Struct.ComponentSchema {
     icon: 'layer';
   };
   attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
     callToAction: Schema.Attribute.Component<
       'single-type-blocks.call-to-action',
       false
@@ -488,6 +489,8 @@ export interface SingleTypeBlocksTextSection extends Struct.ComponentSchema {
     headline: Schema.Attribute.Text;
     intro: Schema.Attribute.Text;
     label: Schema.Attribute.String;
+    layout: Schema.Attribute.Enumeration<['sidebar', 'fullWidth']> &
+      Schema.Attribute.DefaultTo<'sidebar'>;
   };
 }
 
