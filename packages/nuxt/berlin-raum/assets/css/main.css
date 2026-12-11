@@ -339,7 +339,7 @@ textarea:focus,
 }
 
 .editorial-page-lead {
-  @apply text-2lg md:text-xl font-normal leading-relaxed mt-6 md:mt-10 max-w-4xl;
+  @apply text-2lg md:text-xl font-light leading-relaxed mt-6 md:mt-10 max-w-4xl;
 
   /* Subline is markdown from Strapi */
   & p {
@@ -362,11 +362,11 @@ textarea:focus,
 /* Rich text on editorial pages (markdown from Strapi) */
 .editorial-page-richtext {
   & p {
-    @apply text-base md:text-[20px] font-light leading-relaxed;
+    @apply text-lg md:text-2lg font-normal leading-relaxed max-w-5xl text-balance;
   }
 
   & p + p {
-    @apply mt-4 md:mt-5;
+    @apply mt-4;
   }
 
   & a {
@@ -383,7 +383,7 @@ textarea:focus,
   }
 
   & ul > li {
-    @apply relative py-3 md:py-4 pl-11 border-b border-black/20 text-base md:text-[20px] font-light leading-snug;
+    @apply relative py-3 md:py-4 pl-11 border-b border-black/10 text-lg md:text-2lg font-normal leading-snug;
   }
 
   & ul > li::before {

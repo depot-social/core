@@ -19,14 +19,14 @@
 
     <div
       v-if="contentHtml"
-      class="editorial-page-richtext mt-6 md:mt-10"
+      class="editorial-page-richtext mt-6"
       v-html="contentHtml"
     />
 
     <BerlinEditorialPageCallToAction
       v-if="section.callToAction"
       :call-to-action="section.callToAction"
-      class="mt-8 md:mt-10"
+      class="mt-8"
     />
   </BerlinEditorialPageContainer>
 </template>
