@@ -1,7 +1,10 @@
 node_modules
 .env
+.env.setup.tmp
 docs/*
 !docs/USER_API_PERMISSIONS.md
+!docs/INSTALL.md
+!docs/DOCKER.md
 tsconfig.tsbuildinfo
 packages/strapi/src/extensions/documentation/documentation/*
 .cursor/*

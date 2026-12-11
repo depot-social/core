@@ -29,28 +29,43 @@ This monorepo uses [pnpm workspaces](https://pnpm.io/workspaces). Packages:
 
 ## Requirements
 
-- [Node](https://nodejs.org/en/download/) >=20
-- [pnpm](https://pnpm.io/)
+- [Node](https://nodejs.org/en/download/) 22 LTS
+- [pnpm](https://pnpm.io/) 11.20.0
 
 Optional for maps/geolocation: a Mapbox account/API token.
 
 ## Quick start
 
-1) Install dependencies
-```
-pnpm install
+### Development with Docker
+
+With Docker Engine/Desktop and Docker Compose installed, start the complete development environment:
+
+```bash
+docker compose run --rm --build app pnpm --filter @depot/strapi setup:defaults
+docker compose up
 ```
 
-2) Copy `.env` from `.env.example` in the repository root and set required values.
+- Frontend: http://127.0.0.1:3000
+- Strapi admin: http://127.0.0.1:1337/admin
+- Mailpit inbox: http://127.0.0.1:8025
 
+See [Docker development](docs/DOCKER.md) for details and [Installation and Strapi setup](docs/INSTALL.md) for the initial application configuration and content.
 
-3) Development
-- Start backend and frontend in parallel:
+### Development without Docker
+
+Prepare the environment and install dependencies:
+
+```bash
+pnpm setup:env
+pnpm install --frozen-lockfile
 ```
+
+Set the database connection in `.env` and create the database as described in [Installation and Strapi setup](docs/INSTALL.md). Before the first server start, initialize the database:
+
+```bash
+pnpm setup:strapi
 pnpm dev
 ```
-  - Strapi: http://127.0.0.1:1337 (admin at /admin)
-  - Nuxt:   http://127.0.0.1:3000
 
 Alternatively in separate terminals:
 ```
@@ -58,7 +73,7 @@ pnpm --filter @depot/strapi dev
 pnpm --filter @depot/nuxt dev
 ```
 
-4) Production
+### Production
 ```
 pnpm build
 # Then run
