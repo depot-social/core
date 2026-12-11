@@ -8,8 +8,6 @@ import type {
 const NUXT_LAYERS = process.env.NUXT_LAYERS ?? '';
 const extendNuxtLayers = NUXT_LAYERS.split(',').map((layer) => layer.trim());
 
-const IS_PROD = process.env.NODE_ENV === 'production';
-
 const resourceBasePath = '/raeume';
 
 export default defineNuxtConfig({
@@ -73,18 +71,6 @@ export default defineNuxtConfig({
       },
     },
   },
-  nitro: {
-    // Redirect the start page in production only, so the homepage can be
-    // developed locally. @todo remove once the homepage goes live.
-    routeRules: IS_PROD
-      ? {
-          '/': {
-            redirect: resourceBasePath,
-          },
-        }
-      : {},
-  },
-
   hooks: {
     async 'prerender:routes'(ctx) {
       if (extendNuxtLayers.includes('./berlin-ausleihe')) {
