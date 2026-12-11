@@ -19,7 +19,7 @@
       ]"
     >
       <div
-        :class="backgroundColor && 'rounded-[20px] p-7 md:p-10'"
+        :class="backgroundColor && 'section-emphasised'"
         :style="backgroundColor ? { backgroundColor } : undefined"
       >
         <slot />

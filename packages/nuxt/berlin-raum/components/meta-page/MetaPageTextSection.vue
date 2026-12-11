@@ -37,7 +37,7 @@
 
     <div
       v-if="contentHtml"
-      class="meta-page-richtext mt-5 first:mt-0 first:pt-5 space-y-5 [&>h2]:text-2lg! [&>h2]:font-bold! [&>hr]:text-gray-300"
+      class="meta-page-richtext mt-5 first:mt-0 first:pt-5 space-y-5"
       v-html="contentHtml"
     />
 

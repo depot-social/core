@@ -400,6 +400,23 @@ textarea:focus,
   }
 }
 
+/* Full width meta page section with a background color: colored panel */
+.section-emphasised {
+  @apply rounded-[20px] p-7 md:p-10;
+
+  .meta-page-richtext {
+    & p,
+    & li {
+      @apply text-2lg font-normal leading-relaxed;
+    }
+
+    & h3,
+    & h4 {
+      @apply text-xl font-bold leading-snug mb-3;
+    }
+  }
+}
+
 /* Rich text on meta pages (markdown from Strapi): compact document style */
 .meta-page-richtext {
   & p,
@@ -419,9 +436,17 @@ textarea:focus,
     @apply font-semibold;
   }
 
+  & > h2 {
+    @apply text-2lg font-bold;
+  }
+
   & h3,
   & h4 {
     @apply text-lg font-bold leading-snug mt-8 mb-3;
+  }
+
+  & > hr {
+    @apply text-gray-300;
   }
 
   & ul {
