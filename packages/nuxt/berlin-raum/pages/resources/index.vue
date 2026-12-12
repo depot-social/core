@@ -1,5 +1,5 @@
 <template>
-  <BerlinResourcesSearchSection variant="page" />
+  <BerlinResourcesSearchSection variant="page" :page-size="24" />
 </template>
 
 <script setup lang="ts">

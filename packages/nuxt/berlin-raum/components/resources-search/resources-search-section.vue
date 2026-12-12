@@ -1,20 +1,33 @@
 <template>
-  <div class="mt-10">
-    <BerlinHomeContainer>
-      <BerlinResourcesSearchFilters
-        v-model:purposes="purposesValue"
-        v-model:districts="districtsValue"
-        v-model:accessibility="accessibilityStateValue"
-        :purposes-options="purposesOptions"
-        :districts-options="districtsOptions"
-        :accessibility-state-options="accessibilityStateOptions"
-        :query="state.searchQuery"
-        :headline="filtersHeadline"
-        :headline-tag="variant === 'page' ? 'h1' : 'h2'"
-        variant="default"
-        @change-query="onChangeQuery"
-      />
+  <div
+    class="mt-10"
+    :style="{ '--resources-map-top': `${filterBarHeight + 70 + 20}px` }"
+  >
+    <BerlinHomeContainer v-if="filtersHeadline">
+      <component
+        :is="variant === 'page' ? 'h1' : 'h2'"
+        class="home-section-title mb-3!"
+      >
+        {{ filtersHeadline }}
+      </component>
     </BerlinHomeContainer>
+
+    <!-- Sticks below the 70px site header while scrolling through the results -->
+    <div ref="filterBarEl" class="lg:sticky lg:top-[70px] z-10 bg-white py-3">
+      <BerlinHomeContainer>
+        <BerlinResourcesSearchFilters
+          v-model:purposes="purposesValue"
+          v-model:districts="districtsValue"
+          v-model:accessibility="accessibilityStateValue"
+          :purposes-options="purposesOptions"
+          :districts-options="districtsOptions"
+          :accessibility-state-options="accessibilityStateOptions"
+          :query="state.searchQuery"
+          variant="default"
+          @change-query="onChangeQuery"
+        />
+      </BerlinHomeContainer>
+    </div>
 
     <section
       id="resources"
@@ -213,8 +226,10 @@ const props = withDefaults(
     variant?: 'page' | 'home';
     /** Headline above the filters (variant "home") */
     headline?: string | null;
+    /** Resources per page of the card list (the map always shows all matches) */
+    pageSize?: number;
   }>(),
-  { variant: 'page', headline: null }
+  { variant: 'page', headline: null, pageSize: 12 }
 );
 
 const { find } = useStrapi();
@@ -360,7 +375,7 @@ const resourcesResponse = await find<Resource>('resources', {
       }
     : {
         page: initialPage.value,
-        pageSize: 12,
+        pageSize: props.pageSize,
         withCount: true,
       },
   sort: ['isPinned:desc', 'title:asc'],
@@ -386,7 +401,7 @@ if (needsClientSideAccessibilityFilter && resources) {
 
   // Client-side pagination
   const total = filteredResources.length;
-  const pageSize = 12;
+  const pageSize = props.pageSize;
   const pageCount = Math.ceil(total / pageSize) || 1;
   const page = Math.min(initialPage.value, pageCount);
   const startIndex = (page - 1) * pageSize;
@@ -412,7 +427,7 @@ const {
   setSelectedAccessibilityStates,
 } = await useResourcesSearch(
   resources,
-  12,
+  props.pageSize,
   paginationMeta,
   ['isPinned:desc', 'title:asc'],
   (paginationMeta && 'page' in paginationMeta ? paginationMeta.page : null) ??
@@ -540,6 +555,26 @@ watch(
   },
   { deep: true }
 );
+
+// The map sticks below the site header and the sticky filter bar, so it needs
+// the bar's height (changes with the viewport and once web fonts load).
+const filterBarEl = ref<HTMLElement | null>(null);
+const filterBarHeight = ref(0);
+let filterBarObserver: ResizeObserver | undefined;
+
+onMounted(() => {
+  const el = filterBarEl.value;
+  if (!el) return;
+
+  filterBarObserver = new ResizeObserver(() => {
+    // The bar is only sticky from `lg` up; below that the map keeps its default offset
+    const isSticky = getComputedStyle(el).position === 'sticky';
+    filterBarHeight.value = isSticky ? el.offsetHeight : 0;
+  });
+  filterBarObserver.observe(el);
+});
+
+onBeforeUnmount(() => filterBarObserver?.disconnect());
 
 const mapRefreshKey = computed(() => {
   // Create a string unique to the current set of map resources. Pagination is

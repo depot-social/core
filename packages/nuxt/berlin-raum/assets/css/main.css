@@ -129,20 +129,23 @@ strong {
   @apply font-semibold;
 }
 
+/* Map next to the cards from `md` up; below that the map follows the list */
 .resources-wrap {
-  @apply grid sm:grid-cols-[1fr_1fr] lg:grid-cols-[2fr_1fr] gap-8 px-6;
+  @apply grid md:grid-cols-[2fr_1fr] gap-8 px-6;
 }
 
 .resources-card-grid {
-  @apply basis-full sm:basis-2/3 grid gap-y-10 gap-x-6 gap-y-8 content-start justify-items-center lg:justify-items-stretch items-stretch grid-cols-[repeat(auto-fill,minmax(100%,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(320px,1fr))] lg:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] 2xl:grid-cols-[repeat(auto-fill,minmax(295px,1fr))];
+  /* Cards scale with their width (see ResourceCard), so two columns fit from 480px */
+  @apply grid gap-x-4 md:gap-x-6 gap-y-8 content-start justify-items-center items-stretch grid-cols-1 min-[480px]:grid-cols-2 min-[480px]:justify-items-stretch lg:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] 2xl:grid-cols-[repeat(auto-fill,minmax(280px,1fr))];
 }
 
+/* `--resources-map-top`: sticky offset, set where sticky elements sit above the map */
 .resources-map {
-  @apply block basis-full sm:basis-auto order-2 rounded-[30px] sm:sticky! sm:top-[20px] w-full min-h-auto! h-128! sm:h-dvh! max-h-[calc(100dvh-40px)];
+  @apply block basis-full md:basis-auto order-2 rounded-[30px] md:sticky! md:top-[var(--resources-map-top,20px)] w-full min-h-auto! h-128! md:h-dvh! max-h-[calc(100dvh_-_var(--resources-map-top,20px)_-_20px)];
 }
 
 .no-resources-map {
-  @apply block sm:grid place-items-center basis-full sm:basis-auto order-2 rounded-[30px]  sm:sticky! sm:top-[20px] w-full min-h-auto! h-128! sm:h-dvh! max-h-[calc(100dvh-40px)] bg-neutral-50 border-2 border-dashed border-neutral-200;
+  @apply block md:grid place-items-center basis-full md:basis-auto order-2 rounded-[30px]  md:sticky! md:top-[var(--resources-map-top,20px)] w-full min-h-auto! h-128! md:h-dvh! max-h-[calc(100dvh_-_var(--resources-map-top,20px)_-_20px)] bg-neutral-50 border-2 border-dashed border-neutral-200;
 }
 
 .resource-image-grid {
