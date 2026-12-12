@@ -29,8 +29,9 @@
       </BerlinHomeContainer>
     </div>
 
+    <!-- Scroll target after a search (lands right below the sticky filter bar) -->
     <section
-      id="resources"
+      :id="RESOURCES_ANCHOR_ID"
       class="flex flex-col gap-4"
       :class="variant === 'home' && 'pb-10 md:pb-16'"
     >
@@ -197,7 +198,10 @@
           </div>
         </div>
 
-        <BerlinResourcesSearchPagination :state="state" :set-page="setPage" />
+        <BerlinResourcesSearchPagination
+          :state="state"
+          :set-page="setPageAndScroll"
+        />
       </div>
     </section>
   </div>
@@ -441,8 +445,29 @@ const {
   }
 );
 
+const { scrollToResources: scrollToAnchor } = useScrollToResources();
+
+// Height of the sticky site header (see `lg:top-[70px]` on the filter bar)
+const SITE_HEADER_HEIGHT = 70;
+
+// Puts the results (count and active search) right below the header and,
+// from lg up, below the sticky filter bar.
+const scrollToResources = () =>
+  scrollToAnchor(SITE_HEADER_HEIGHT + filterBarHeight.value);
+
+const setPageAndScroll = async (page: number) => {
+  await setPage(page);
+  scrollToResources();
+};
+
 const debouncedSetQuery = debounce((value: string) => {
   setSearchQuery(value);
+
+  // Only while the filter bar is sticky (lg up): below that, scrolling to the
+  // results would move the search input out of view while typing.
+  if (filterBarHeight.value > 0) {
+    scrollToResources();
+  }
 }, 150);
 
 const onChangeQuery = (value: string) => {
@@ -483,6 +508,8 @@ watch(
         : null,
       true // This will update URL with all current filter state
     );
+
+    scrollToResources();
   },
   { deep: true }
 );
