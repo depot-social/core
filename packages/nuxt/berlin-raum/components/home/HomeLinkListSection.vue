@@ -1,5 +1,5 @@
 <template>
-  <section class="py-14 md:py-20">
+  <section class="xl:container py-14 md:py-20 px-4 sm:px-6">
     <BerlinHomeContainer>
       <h2 v-if="section.headline" class="home-section-title">
         {{ section.headline }}

@@ -145,10 +145,6 @@ strong {
   @apply block sm:grid place-items-center basis-full sm:basis-auto order-2 rounded-[30px]  sm:sticky! sm:top-[20px] w-full min-h-auto! h-128! sm:h-dvh! max-h-[calc(100dvh-40px)] bg-neutral-50 border-2 border-dashed border-neutral-200;
 }
 
-.resources-search-input {
-  @apply rounded-lg transition-all w-full h-full lg:pr-10 text-left hover:placeholder:text-gray-800 font-medium text-lg md:text-2lg pl-14 outline-none border-1 border-transparent bg-white;
-}
-
 .resource-image-grid {
   max-height: 540px;
   display: grid;
@@ -240,6 +236,24 @@ strong {
 
 .collapse .collapse-content a {
   @apply text-black hover:underline underline-offset-2 decoration-1 font-semibold;
+}
+
+/* FAQ accordion answers (FaqSection), same look as .collapse-content */
+.faq-richtext {
+  @apply text-black;
+
+  & p,
+  & li {
+    @apply w-full text-base font-light leading-normal tracking-[-1%];
+  }
+
+  & p + p {
+    @apply mt-4;
+  }
+
+  & a {
+    @apply text-black hover:underline underline-offset-2 decoration-1 font-semibold;
+  }
 }
 
 .collapse-stacked > .collapse-title {
@@ -400,13 +414,12 @@ textarea:focus,
   }
 }
 
-/* Homepage: typography measured from the design at ~1550px viewport */
 .home-title {
-  @apply text-[40px] sm:text-[52px] xl:text-[62px] font-bold tracking-[-0.01em] leading-[1.2] mt-0 mb-0;
+  @apply text-[40px] sm:text-[52px] xl:text-[96px] whitespace-pre-line text-balance max-w-[32ch] font-bold tracking-[-0.01em] leading-[1.2] mt-0 mb-0;
 }
 
 .home-lead {
-  @apply text-base md:text-lg font-normal leading-[1.65];
+  @apply text-base md:text-lg xl:text-xl font-normal leading-[1.65] mt-6 md:mt-8 max-w-[60ch] whitespace-pre-line;
 }
 
 .home-teaser-title {

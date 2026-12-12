@@ -8,10 +8,6 @@
       type="text"
       :placeholder="$t('berlin_discoverResources')"
       class="resources-search-input"
-      :class="
-        variant === 'outline' &&
-        'h-12! pl-11! text-base! md:text-base! font-normal! border-2! border-[#9B9B9B]! rounded-md! shadow-none! box-border!'
-      "
       :value="query"
       @input="onInput"
       @focus="$emit('focus')"
@@ -25,7 +21,6 @@
       viewBox="0 0 28 28"
       fill="none"
       class="absolute top-1/2 translate-y-[-50%] left-4"
-      :class="variant === 'outline' && 'size-4 opacity-60'"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
@@ -35,10 +30,10 @@
     </svg>
 
     <button
+      v-if="query.length >= 1"
       class="absolute top-1/2 translate-y-[-50%] right-4 text-xl text-gray-800"
       type="button"
       @click="onResetSearch()"
-      v-if="query.length >= 1"
     >
       &times;
     </button>
@@ -85,3 +80,11 @@ const onResetSearch = () => {
   emit('change-query', '');
 };
 </script>
+
+<style scoped>
+@reference '../../assets/css/main.css';
+
+.resources-search-input {
+  @apply rounded-lg transition-all w-full h-full lg:pr-10 text-left hover:placeholder:text-gray-800 font-medium text-lg pl-14 outline-none border-2 border-[#9B9B9B] bg-white;
+}
+</style>

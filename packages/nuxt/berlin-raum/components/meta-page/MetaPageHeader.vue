@@ -13,7 +13,7 @@
 
       <div
         v-if="sublineHtml"
-        class="mt-6 md:mt-8 max-w-3xl [&_p]:text-lg! md:[&_p]:text-2xl! [&_p]:font-normal! [&_p]:leading-snug! [&_p+p]:mt-4 [&_a]:underline"
+        class="mt-6 md:mt-8 max-w-3xl [&_p]:text-lg! md:[&_p]:text-2xl! [&_p]:font-normal! [&_p]:leading-snug! [&_p]:text-balance [&_p+p]:mt-4 [&_a]:underline"
         v-html="sublineHtml"
       />
 

@@ -38,7 +38,6 @@
 
       <BerlinFaqSection
         v-else-if="section.__component === BerlinHomepageSectionComponent.FAQS"
-        name="home-faq"
         :headline="section.headline"
         :faqs="section.faqs"
         :call-to-action="section.callToAction"

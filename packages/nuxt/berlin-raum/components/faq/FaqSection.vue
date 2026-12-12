@@ -9,8 +9,10 @@
         : undefined
     "
   >
-    <BerlinHomeContainer class="pt-12 md:pt-16 pb-18 md:pb-20">
-      <div class="flex flex-wrap gap-8 md:gap-0">
+    <BerlinHomeContainer>
+      <div
+        class="xl:container flex flex-wrap gap-8 md:gap-0 pt-12 md:pt-16 pb-18 md:pb-20"
+      >
         <div class="basis-full md:basis-1/2 md:pr-6">
           <h2
             v-if="headline"
@@ -28,13 +30,30 @@
         </div>
 
         <div class="basis-full md:basis-1/2">
-          <BaseCollapse
-            :name="name"
-            :items="collapseItems"
-            :default-active-item="activeCollapseItem"
-            is-stacked
-            @change="onChangeActiveCollapseItem"
-          />
+          <UAccordion
+            v-if="items.length > 0"
+            :items="items"
+            :default-value="items[0]?.value"
+            :ui="{
+              item: 'border-b border-black/15',
+              trigger:
+                'py-4 pr-0 gap-6 text-2lg font-bold leading-tight text-left cursor-pointer',
+              body: 'px-6 pb-4',
+            }"
+          >
+            <template #trailing="{ open }">
+              <span
+                aria-hidden="true"
+                class="ms-auto w-6 shrink-0 text-center text-4xl leading-[0.5] font-light"
+              >
+                {{ open ? '−' : '+' }}
+              </span>
+            </template>
+
+            <template #body="{ item }">
+              <div class="faq-richtext" v-html="item.content" />
+            </template>
+          </UAccordion>
         </div>
       </div>
     </BerlinHomeContainer>
@@ -43,6 +62,7 @@
 
 <script setup lang="ts">
 import type { Color, EditorialPageCallToAction, FAQ } from '@depot/shared';
+import type { AccordionItem } from '@nuxt/ui';
 import { marked } from 'marked';
 
 const props = withDefaults(
@@ -55,29 +75,22 @@ const props = withDefaults(
     > | null;
     /** From the Strapi color collection, falls back to the layer color */
     backgroundColor?: Pick<Color, 'hex'> | null;
-    name?: string;
   }>(),
   {
     headline: null,
     faqs: () => [],
     callToAction: null,
     backgroundColor: null,
-    name: 'faq',
   }
 );
 
 const { isLayer } = useActiveLayer();
 
-const activeCollapseItem = ref<number>(0);
-
-const onChangeActiveCollapseItem = (i: number) => {
-  activeCollapseItem.value = i;
-};
-
-const collapseItems = computed(() =>
+const items = computed<AccordionItem[]>(() =>
   props.faqs.map((faq) => ({
-    title: faq.question,
-    content: (marked(faq.answer ?? '') as string) || '',
+    label: faq.question,
+    value: faq.documentId,
+    content: marked(faq.answer ?? '') as string,
   }))
 );
 </script>

@@ -9,13 +9,15 @@
     </component>
 
     <div
-      class="text-xl grid gap-4"
-      :class="
-        variant === 'outline'
-          ? 'sm:grid-cols-2 lg:grid-cols-4 gap-3'
-          : 'sm:relative sm:z-10 mt-auto sm:grid-cols-[repeat(2,minmax(260px,1fr))] max-w-[720px]'
-      "
+      class="text-xl grid gap-4 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-7xl"
     >
+      <BerlinResourcesSearchInput
+        class="box-content"
+        :class="variant === 'outline' && 'lg:order-none'"
+        :query="query"
+        :variant="variant"
+        @change-query="$emit('change-query', $event)"
+      />
       <BerlinResourcesSearchFilterDropdown
         v-model="purposes"
         :items="purposesOptions"
@@ -33,13 +35,6 @@
         :class="variant === 'default' && 'bg-[#BAB0D8]'"
         :bg-color="variant === 'default' ? '#BAB0D8' : '#FFFFFF'"
         placeholder="Bezirk"
-      />
-      <BerlinResourcesSearchInput
-        class="order-last sm:order-none box-content"
-        :class="variant === 'outline' && 'lg:order-none'"
-        :query="query"
-        :variant="variant"
-        @change-query="$emit('change-query', $event)"
       />
       <BerlinResourcesSearchFilterDropdown
         v-model="accessibility"

@@ -1,80 +1,74 @@
 <template>
   <section
-    class="bg-violet-100 pt-12 md:pt-20 pb-12 md:pb-14"
+    class="bg-violet-100 py-8"
     :style="backgroundColor ? { backgroundColor } : undefined"
   >
     <BerlinHomeContainer>
-      <div
-        class="grid lg:grid-cols-[minmax(0,1fr)_auto] items-center gap-10 lg:gap-16"
-      >
-        <div class="lg:pt-10">
-          <BerlinEditorialPageLabel v-if="header.label">
-            {{ header.label }}
-          </BerlinEditorialPageLabel>
+      <div class="space-y-6">
+        <div class="grid sm:grid-cols-[2fr_1fr] gap-10">
+          <div>
+            <BerlinEditorialPageLabel v-if="header.label">
+              {{ header.label }}
+            </BerlinEditorialPageLabel>
 
-          <h1 class="home-title whitespace-pre-line">{{ header.headline }}</h1>
+            <h1 class="home-title">{{ header.headline }}</h1>
 
-          <p
-            v-if="header.subline"
-            class="home-lead mt-6 md:mt-8 max-w-[690px] whitespace-pre-line"
+            <p v-if="header.subline" class="home-lead">
+              {{ header.subline }}
+            </p>
+          </div>
+
+          <figure
+            v-if="header.image"
+            class="order-first sm:order-none justify-self-center sm:justify-self-end lg:mr-10 w-[160px] sm:w-[240px] xl:w-[370px]"
           >
-            {{ header.subline }}
-          </p>
+            <img
+              v-if="isSvg"
+              :src="useStrapiMedia(header.image.url)"
+              :alt="imageAlt"
+              class="w-full h-auto"
+            />
+            <NuxtImg
+              v-else
+              :src="header.image.url"
+              :alt="imageAlt"
+              width="760"
+              class="w-full h-auto"
+            />
+          </figure>
         </div>
 
-        <figure
-          v-if="header.image"
-          class="order-first lg:order-none justify-self-end lg:mr-10 w-[160px] sm:w-[240px] lg:w-[300px] xl:w-[380px]"
-        >
-          <img
-            v-if="isSvg"
-            :src="useStrapiMedia(header.image.url)"
-            :alt="imageAlt"
-            class="w-full h-auto"
-          />
-          <NuxtImg
-            v-else
-            :src="header.image.url"
-            :alt="imageAlt"
-            width="760"
-            class="w-full h-auto"
-          />
-        </figure>
-      </div>
-
-      <div
-        v-if="teasers.length"
-        class="grid md:grid-cols-2 gap-x-6 gap-y-10 mt-12 md:mt-[72px]"
-      >
-        <div
-          v-for="teaser in teasers"
-          :key="teaser.key"
-          class="border-t border-black/30 pt-6"
-        >
-          <h2 v-if="teaser.headline" class="home-teaser-title">
-            {{ teaser.headline }}
-          </h2>
-
-          <p
-            v-if="teaser.text"
-            class="text-base! font-normal! leading-relaxed mt-3 max-w-[460px]"
-          >
-            {{ teaser.text }}
-          </p>
-
+        <div v-if="teasers.length" class="grid md:grid-cols-2 gap-x-6 gap-y-10">
           <div
-            v-if="teaser.callToAction || teaser.link"
-            class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-6"
+            v-for="teaser in teasers"
+            :key="teaser.key"
+            class="border-t border-black/30 pt-6"
           >
-            <BerlinCallToAction
-              v-if="teaser.callToAction"
-              :call-to-action="teaser.callToAction"
-            />
-            <BerlinCallToAction
-              v-if="teaser.link"
-              :call-to-action="teaser.link"
-              variant="link"
-            />
+            <h2 v-if="teaser.headline" class="home-teaser-title">
+              {{ teaser.headline }}
+            </h2>
+
+            <p
+              v-if="teaser.text"
+              class="text-base! font-normal! leading-relaxed mt-3 text-balance max-w-[42ch]"
+            >
+              {{ teaser.text }}
+            </p>
+
+            <div
+              v-if="teaser.callToAction || teaser.link"
+              class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-6"
+            >
+              <BerlinCallToAction
+                v-if="teaser.callToAction"
+                :call-to-action="teaser.callToAction"
+              />
+              <BerlinCallToAction
+                v-if="teaser.link"
+                :call-to-action="teaser.link"
+                variant="link"
+              />
+            </div>
           </div>
         </div>
       </div>

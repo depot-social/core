@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <BerlinHomeContainer class="pt-14 md:pt-20">
+  <div class="mt-10">
+    <BerlinHomeContainer>
       <BerlinResourcesSearchFilters
         v-model:purposes="purposesValue"
         v-model:districts="districtsValue"
@@ -11,7 +11,7 @@
         :query="state.searchQuery"
         :headline="filtersHeadline"
         :headline-tag="variant === 'page' ? 'h1' : 'h2'"
-        variant="outline"
+        variant="default"
         @change-query="onChangeQuery"
       />
     </BerlinHomeContainer>
@@ -24,7 +24,7 @@
       <div
         class="bg-white transition-all"
         :class="[
-          variant === 'home' ? 'pt-5 lg:[&>*]:px-10!' : 'py-6 md:py-8',
+          variant === 'home' ? 'pt-5' : 'py-6 md:py-8',
           state.loading && 'opacity-40',
         ]"
       >
@@ -139,9 +139,7 @@
           </template>
         </div>
 
-        <BerlinResourcesSearchPagination :state="state" :set-page="setPage" />
-
-        <div class="resources-wrap">
+        <div class="resources-wrap mb-10">
           <BaseLeafletMap
             v-if="resourceMarkers.length > 0"
             v-slot="{ index }"
@@ -185,6 +183,8 @@
             />
           </div>
         </div>
+
+        <BerlinResourcesSearchPagination :state="state" :set-page="setPage" />
       </div>
     </section>
   </div>

@@ -4,7 +4,7 @@
     class="w-full relative inline-block border-2"
     :class="{
       'rounded-lg border-black': variant === 'default',
-      'dropdown-outline rounded-md border-[#9B9B9B] bg-white':
+      'dropdown-outline rounded-md border-black bg-white':
         variant === 'outline',
       active: isOpen,
       'rounded-b-none border-b-transparent': isOpen,
@@ -12,12 +12,7 @@
     }"
   >
     <button
-      class="dropdown-toggle whitespace-nowrap rounded-lg user-select-none w-full px-4 text-left"
-      :class="
-        variant === 'outline'
-          ? 'h-11 pr-10 text-base font-normal'
-          : 'py-2.5 text-lg md:text-2lg font-medium'
-      "
+      class="dropdown-toggle whitespace-nowrap rounded-lg user-select-none w-full px-4 text-left py-2.5 text-lg font-medium"
       type="button"
       :aria-expanded="isOpen"
       :aria-haspopup="true"
@@ -359,7 +354,7 @@ onBeforeUnmount(() => {
 
 .form-control {
   --form-control-color: black;
-  @apply text-lg md:text-2lg gap-4 grid items-start grid-cols-[1em_auto] py-2 pl-3 pr-4 font-medium;
+  @apply text-lg gap-4 grid items-start grid-cols-[1em_auto] py-2 pl-3 pr-4 font-medium;
 }
 
 .form-control:last-of-type {
