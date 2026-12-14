@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_single_type_blocks_resources_sections",
+  "info": {
+    "displayName": "ResourcesSection",
+    "icon": "search",
+    "description": "Room search with filters, result list and map. Anchor: #raeume"
+  },
+  "options": {},
+  "attributes": {
+    "headline": {
+      "type": "string"
+    }
+  }
+}

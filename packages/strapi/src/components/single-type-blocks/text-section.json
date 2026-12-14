@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_single_type_blocks_text_sections",
+  "info": {
+    "displayName": "TextSection",
+    "icon": "layer",
+    "description": "Section with uppercase label, headline, rich text and optional call to action"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "content": {
+      "type": "richtext"
+    },
+    "callToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    },
+    "backgroundColor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["sidebar", "fullWidth"],
+      "default": "sidebar"
+    }
+  }
+}

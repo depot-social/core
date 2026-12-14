@@ -129,24 +129,23 @@ strong {
   @apply font-semibold;
 }
 
+/* Map next to the cards from `md` up; below that the map follows the list */
 .resources-wrap {
-  @apply grid sm:grid-cols-[1fr_1fr] lg:grid-cols-[2fr_1fr] gap-8 px-6;
+  @apply grid md:grid-cols-[2fr_1fr] gap-8 px-6;
 }
 
 .resources-card-grid {
-  @apply basis-full sm:basis-2/3 grid gap-y-10 gap-x-6 gap-y-8 content-start justify-items-center lg:justify-items-stretch items-stretch grid-cols-[repeat(auto-fill,minmax(100%,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(320px,1fr))] lg:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] 2xl:grid-cols-[repeat(auto-fill,minmax(295px,1fr))];
+  /* Cards scale with their width (see ResourceCard), so two columns fit from 480px */
+  @apply grid gap-x-4 md:gap-x-6 gap-y-8 content-start justify-items-center items-stretch grid-cols-1 min-[480px]:grid-cols-2 min-[480px]:justify-items-stretch lg:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] 2xl:grid-cols-[repeat(auto-fill,minmax(280px,1fr))];
 }
 
+/* `--resources-map-top`: sticky offset, set where sticky elements sit above the map */
 .resources-map {
-  @apply block basis-full sm:basis-auto order-2 rounded-[30px] sm:sticky! sm:top-[20px] w-full min-h-auto! h-128! sm:h-dvh! max-h-[calc(100dvh-40px)];
+  @apply block basis-full md:basis-auto order-2 rounded-[30px] md:sticky! md:top-[var(--resources-map-top,20px)] w-full min-h-auto! h-128! md:h-dvh! max-h-[calc(100dvh_-_var(--resources-map-top,20px)_-_20px)];
 }
 
 .no-resources-map {
-  @apply block sm:grid place-items-center basis-full sm:basis-auto order-2 rounded-[30px]  sm:sticky! sm:top-[20px] w-full min-h-auto! h-128! sm:h-dvh! max-h-[calc(100dvh-40px)] bg-neutral-50 border-2 border-dashed border-neutral-200;
-}
-
-.resources-search-input {
-  @apply rounded-lg transition-all w-full h-full lg:pr-10 text-left hover:placeholder:text-gray-800 font-medium text-lg md:text-2lg pl-14 outline-none border-1 border-transparent bg-white;
+  @apply block md:grid place-items-center basis-full md:basis-auto order-2 rounded-[30px]  md:sticky! md:top-[var(--resources-map-top,20px)] w-full min-h-auto! h-128! md:h-dvh! max-h-[calc(100dvh_-_var(--resources-map-top,20px)_-_20px)] bg-neutral-50 border-2 border-dashed border-neutral-200;
 }
 
 .resource-image-grid {
@@ -242,6 +241,24 @@ strong {
   @apply text-black hover:underline underline-offset-2 decoration-1 font-semibold;
 }
 
+/* FAQ accordion answers (FaqSection), same look as .collapse-content */
+.faq-richtext {
+  @apply text-black;
+
+  & p,
+  & li {
+    @apply w-full text-base font-light leading-normal tracking-[-1%];
+  }
+
+  & p + p {
+    @apply mt-4;
+  }
+
+  & a {
+    @apply text-black hover:underline underline-offset-2 decoration-1 font-semibold;
+  }
+}
+
 .collapse-stacked > .collapse-title {
   @apply border-none rounded-none bg-transparent font-bold text-2lg leading-tight pl-0 pr-16;
 }
@@ -323,4 +340,171 @@ textarea:focus,
   mask-repeat: no-repeat;
   mask-position: left;
   mask-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E%3Cpath d="M24 28H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10v2H4v20h20V16h2v10a2 2 0 0 1-2 2z"/%3E%3Cpath d="M18 2v2h6.6L16 12.6l1.4 1.4L26 5.4V12h2V2Z"/%3E%3C/svg%3E');
+}
+
+/* Editorial pages: typography measured from the design at ~1500px viewport */
+.editorial-page-caption {
+  @apply text-sm md:text-[15px] font-normal leading-snug opacity-60;
+}
+
+.editorial-page-label {
+  @apply text-sm md:text-[16px] font-semibold uppercase tracking-wide leading-tight;
+}
+
+.editorial-page-title {
+  @apply text-[42px] sm:text-[62px] md:text-[96px] xl:text-[120px] font-bold tracking-tight leading-[1.15] mt-4;
+}
+
+.editorial-page-lead {
+  @apply text-2lg md:text-xl font-light leading-relaxed mt-6 md:mt-10 max-w-4xl;
+
+  /* Subline is markdown from Strapi */
+  & p {
+    @apply text-[length:inherit] font-[inherit] leading-[inherit];
+  }
+
+  & p + p {
+    @apply mt-3;
+  }
+
+  & a {
+    @apply font-bold text-black underline underline-offset-2 hover:no-underline;
+  }
+}
+
+.editorial-page-headline {
+  @apply text-[36px] md:text-[56px] xl:text-[72px] font-bold tracking-tight leading-[1.05] mt-4 mb-0;
+}
+
+/* Rich text on editorial pages (markdown from Strapi) */
+.editorial-page-richtext {
+  & p {
+    @apply text-lg md:text-2lg font-normal leading-relaxed max-w-5xl text-balance;
+  }
+
+  & p + p {
+    @apply mt-4;
+  }
+
+  & a {
+    @apply font-light text-black underline underline-offset-2 decoration-1;
+  }
+
+  & h3,
+  & h4 {
+    @apply text-base md:text-[20px] font-semibold leading-snug mt-8 md:mt-10 mb-3;
+  }
+
+  & ul {
+    @apply mt-4 border-t border-black/20;
+  }
+
+  & ul > li {
+    @apply relative py-3 md:py-4 pl-11 border-b border-black/10 text-lg md:text-2lg font-normal leading-snug;
+  }
+
+  & ul > li::before {
+    content: '→';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 grid place-items-center size-7 md:size-8 rounded-full bg-white text-sm;
+  }
+
+  & ol {
+    @apply mt-4 list-decimal pl-6;
+  }
+
+  & ol > li {
+    @apply py-1 text-base md:text-[20px] font-light leading-relaxed;
+  }
+}
+
+.home-title {
+  @apply text-[40px] sm:text-[52px] xl:text-[96px] whitespace-pre-line text-balance max-w-[32ch] font-bold tracking-[-0.01em] leading-[1.2] mt-0 mb-0;
+}
+
+.home-lead {
+  @apply text-base md:text-lg xl:text-xl font-normal leading-[1.65] mt-6 md:mt-8 max-w-[60ch] whitespace-pre-line;
+}
+
+.home-teaser-title {
+  @apply text-2lg font-bold tracking-[-0.01em] leading-tight mt-0 mb-0;
+}
+
+.home-section-title {
+  @apply text-[28px] md:text-xl font-bold tracking-[-0.01em] leading-tight mt-0 mb-0;
+}
+
+/* Full width meta page section with a background color: colored panel */
+.section-emphasised {
+  @apply rounded-[20px] p-7 md:p-10;
+
+  .meta-page-richtext {
+    & p,
+    & li {
+      @apply text-2lg font-normal leading-relaxed;
+    }
+
+    & h3,
+    & h4 {
+      @apply text-xl font-bold leading-snug mb-3;
+    }
+  }
+}
+
+/* Rich text on meta pages (markdown from Strapi): compact document style */
+.meta-page-richtext {
+  & p,
+  & li {
+    @apply text-base font-normal leading-relaxed;
+  }
+
+  & p + p {
+    @apply mt-4;
+  }
+
+  & a {
+    @apply font-semibold text-black underline underline-offset-2;
+  }
+
+  & strong {
+    @apply font-semibold;
+  }
+
+  & > h2 {
+    @apply text-2lg font-bold;
+  }
+
+  & h3,
+  & h4 {
+    @apply text-lg font-bold leading-snug mt-8 mb-3;
+  }
+
+  & > hr {
+    @apply text-gray-300;
+  }
+
+  & ul {
+    @apply list-disc pl-6 marker:text-black;
+  }
+
+  & ol {
+    @apply list-decimal pl-6;
+  }
+
+  & * + ul,
+  & * + ol {
+    @apply mt-4;
+  }
+
+  & li {
+    @apply pl-1;
+  }
+
+  & li + li {
+    @apply mt-2;
+  }
+
+  /* No top margin above the first element, e.g. a leading heading */
+  & > :first-child {
+    @apply mt-0;
+  }
 }

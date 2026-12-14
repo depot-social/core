@@ -17,3 +17,5 @@ allowBuilds:
   vue-demi: false
 overrides:
   '@types/node': ^20.19.11
+patchedDependencies:
+  strapi-plugin-navigation@3.4.2: patches/strapi-plugin-navigation@3.4.2.patch

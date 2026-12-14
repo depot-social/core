@@ -251,13 +251,173 @@ export interface SingleTypeBlocksAccordionBlock extends Struct.ComponentSchema {
   };
 }
 
+export interface SingleTypeBlocksBerlinHomepageHeader
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_berlin_homepage_headers';
+  info: {
+    description: 'Header for the Berlin homepage: image, optional label, headline, subline, background color and two teaser columns (headline, text, button, text link)';
+    displayName: 'BerlinHomepageHeader';
+    icon: 'picture';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    headline: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    imageDescription: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    subline: Schema.Attribute.Text;
+    teaserOneCallToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserOneHeadline: Schema.Attribute.String;
+    teaserOneLink: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserOneText: Schema.Attribute.Text;
+    teaserTwoCallToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserTwoHeadline: Schema.Attribute.String;
+    teaserTwoLink: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    teaserTwoText: Schema.Attribute.Text;
+  };
+}
+
+export interface SingleTypeBlocksCallToAction extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_call_to_actions';
+  info: {
+    description: 'Button with link (relative path, https:// or mailto:), optional icon and optional hint below';
+    displayName: 'CallToAction';
+    icon: 'cursor';
+  };
+  attributes: {
+    hint: Schema.Attribute.String;
+    icon: Schema.Attribute.Enumeration<
+      [
+        'arrow-right',
+        'arrow-up-right',
+        'download-simple',
+        'envelope-simple',
+        'file-text',
+        'bank',
+        'selection',
+        'archive',
+        'certificate',
+        'student',
+        'trophy',
+        'calendar-dots',
+        'toolbox',
+      ]
+    >;
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SingleTypeBlocksCollapsibleSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_collapsible_sections';
+  info: {
+    description: 'Collapsible block with title and rich text, e.g. notes';
+    displayName: 'CollapsibleSection';
+    icon: 'arrowDown';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    columns: Schema.Attribute.Enumeration<['one', 'two']> &
+      Schema.Attribute.DefaultTo<'one'>;
+    content: Schema.Attribute.RichText;
+    defaultOpen: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    layout: Schema.Attribute.Enumeration<['sidebar', 'fullWidth']> &
+      Schema.Attribute.DefaultTo<'sidebar'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SingleTypeBlocksEditorialPageHeader
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_editorial_page_headers';
+  info: {
+    description: 'Header for editorial pages: image, optional label, headline, markdown subline and background color';
+    displayName: 'EditorialPageHeader';
+    icon: 'picture';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    headline: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageDescription: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    subline: Schema.Attribute.RichText;
+  };
+}
+
 export interface SingleTypeBlocksFaqs extends Struct.ComponentSchema {
   collectionName: 'components_single_type_blocks_faqs';
   info: {
+    description: 'FAQ section with label, headline, reusable FAQ entries and optional button';
     displayName: 'faqs';
     icon: 'question';
   };
-  attributes: {};
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    faqs: Schema.Attribute.Relation<'oneToMany', 'api::faq.faq'>;
+    headline: Schema.Attribute.String;
+    label: Schema.Attribute.String;
+    layout: Schema.Attribute.Enumeration<['sidebar', 'fullWidth']> &
+      Schema.Attribute.DefaultTo<'sidebar'>;
+  };
+}
+
+export interface SingleTypeBlocksLinkListSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_link_list_sections';
+  info: {
+    description: 'Section with headline, text, a grid of icon links and an optional button';
+    displayName: 'LinkListSection';
+    icon: 'apps';
+  };
+  attributes: {
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    description: Schema.Attribute.Text;
+    headline: Schema.Attribute.String;
+    links: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      true
+    >;
+  };
+}
+
+export interface SingleTypeBlocksMetaPageHeader extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_meta_page_headers';
+  info: {
+    description: 'Header for meta pages: headline, markdown subline, badge, call to action and background color';
+    displayName: 'MetaPageHeader';
+    icon: 'picture';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    badge: Schema.Attribute.String;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    headline: Schema.Attribute.Text;
+    subline: Schema.Attribute.RichText;
+  };
 }
 
 export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
@@ -268,11 +428,66 @@ export interface SingleTypeBlocksPageHeader extends Struct.ComponentSchema {
     icon: 'picture';
   };
   attributes: {
-    backgroundColor: Schema.Attribute.String;
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
     headline: Schema.Attribute.Text & Schema.Attribute.Required;
     image: Schema.Attribute.Media<'images'>;
     imageLinkUrl: Schema.Attribute.String;
     subline: Schema.Attribute.RichText;
+  };
+}
+
+export interface SingleTypeBlocksPromotionSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_promotion_sections';
+  info: {
+    description: 'Colored teaser section with headline, text, button and illustration';
+    displayName: 'PromotionSection';
+    icon: 'star';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    description: Schema.Attribute.Text;
+    headline: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface SingleTypeBlocksResourcesSection
+  extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_resources_sections';
+  info: {
+    description: 'Room search with filters, result list and map. Anchor: #raeume';
+    displayName: 'ResourcesSection';
+    icon: 'search';
+  };
+  attributes: {
+    headline: Schema.Attribute.String;
+  };
+}
+
+export interface SingleTypeBlocksTextSection extends Struct.ComponentSchema {
+  collectionName: 'components_single_type_blocks_text_sections';
+  info: {
+    description: 'Section with uppercase label, headline, rich text and optional call to action';
+    displayName: 'TextSection';
+    icon: 'layer';
+  };
+  attributes: {
+    backgroundColor: Schema.Attribute.Relation<'oneToOne', 'api::color.color'>;
+    callToAction: Schema.Attribute.Component<
+      'single-type-blocks.call-to-action',
+      false
+    >;
+    content: Schema.Attribute.RichText;
+    headline: Schema.Attribute.Text;
+    intro: Schema.Attribute.Text;
+    label: Schema.Attribute.String;
+    layout: Schema.Attribute.Enumeration<['sidebar', 'fullWidth']> &
+      Schema.Attribute.DefaultTo<'sidebar'>;
   };
 }
 
@@ -292,8 +507,17 @@ declare module '@strapi/strapi' {
       'shared.seo': SharedSeo;
       'single-type-blocks.accordion': SingleTypeBlocksAccordion;
       'single-type-blocks.accordion-block': SingleTypeBlocksAccordionBlock;
+      'single-type-blocks.berlin-homepage-header': SingleTypeBlocksBerlinHomepageHeader;
+      'single-type-blocks.call-to-action': SingleTypeBlocksCallToAction;
+      'single-type-blocks.collapsible-section': SingleTypeBlocksCollapsibleSection;
+      'single-type-blocks.editorial-page-header': SingleTypeBlocksEditorialPageHeader;
       'single-type-blocks.faqs': SingleTypeBlocksFaqs;
+      'single-type-blocks.link-list-section': SingleTypeBlocksLinkListSection;
+      'single-type-blocks.meta-page-header': SingleTypeBlocksMetaPageHeader;
       'single-type-blocks.page-header': SingleTypeBlocksPageHeader;
+      'single-type-blocks.promotion-section': SingleTypeBlocksPromotionSection;
+      'single-type-blocks.resources-section': SingleTypeBlocksResourcesSection;
+      'single-type-blocks.text-section': SingleTypeBlocksTextSection;
     }
   }
 }

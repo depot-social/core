@@ -2,8 +2,36 @@
   "collectionName": "components_single_type_blocks_faqs",
   "info": {
     "displayName": "faqs",
-    "icon": "question"
+    "icon": "question",
+    "description": "FAQ section with label, headline, reusable FAQ entries and optional button"
   },
   "options": {},
-  "attributes": {}
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "string"
+    },
+    "faqs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::faq.faq"
+    },
+    "backgroundColor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
+    },
+    "callToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["sidebar", "fullWidth"],
+      "default": "sidebar"
+    }
+  }
 }
