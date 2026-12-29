@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_single_type_blocks_editorial_page_headers",
+  "info": {
+    "displayName": "EditorialPageHeader",
+    "icon": "picture",
+    "description": "Header for editorial pages: image, optional label, headline, markdown subline and background color"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageDescription": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "text"
+    },
+    "subline": {
+      "type": "richtext"
+    },
+    "backgroundColor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
+    }
+  }
+}

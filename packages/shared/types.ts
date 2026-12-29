@@ -569,6 +569,83 @@ export interface StrapiLoginResponse {
 }
 
 // Strapi single types
+export enum BerlinHomepageSectionComponent {
+  RESOURCES_SECTION = 'single-type-blocks.resources-section',
+  PROMOTION_SECTION = 'single-type-blocks.promotion-section',
+  LINK_LIST_SECTION = 'single-type-blocks.link-list-section',
+  FAQS = 'single-type-blocks.faqs',
+}
+
+export interface BerlinHomepageHeader {
+  id: number;
+  image?: UploadedImage | null;
+  /** Used as alt text fallback */
+  imageDescription?: string | null;
+  label?: string | null;
+  headline: string;
+  subline?: string | null;
+  backgroundColor?: Color | null;
+  teaserOneHeadline?: string | null;
+  teaserOneText?: string | null;
+  teaserOneCallToAction?: EditorialPageCallToAction | null;
+  teaserOneLink?: EditorialPageCallToAction | null;
+  teaserTwoHeadline?: string | null;
+  teaserTwoText?: string | null;
+  teaserTwoCallToAction?: EditorialPageCallToAction | null;
+  teaserTwoLink?: EditorialPageCallToAction | null;
+}
+
+export interface BerlinHomepageResourcesSection {
+  __component: BerlinHomepageSectionComponent.RESOURCES_SECTION;
+  id: number;
+  headline?: string | null;
+}
+
+export interface BerlinHomepagePromotionSection {
+  __component: BerlinHomepageSectionComponent.PROMOTION_SECTION;
+  id: number;
+  headline: string;
+  description?: string | null;
+  image?: UploadedImage | null;
+  backgroundColor?: Color | null;
+  callToAction?: EditorialPageCallToAction | null;
+}
+
+export interface IconLink {
+  id: number;
+  text: string;
+  url: string;
+  /** Lucide icon name, e.g. "landmark" */
+  icon?: string | null;
+}
+
+export interface BerlinHomepageLinkListSection {
+  __component: BerlinHomepageSectionComponent.LINK_LIST_SECTION;
+  id: number;
+  headline?: string | null;
+  description?: string | null;
+  links?: IconLink[];
+  callToAction?: EditorialPageCallToAction | null;
+}
+
+export interface BerlinHomepageFaqsSection
+  extends Omit<EditorialPageFaqsSection, '__component'> {
+  __component: BerlinHomepageSectionComponent.FAQS;
+}
+
+export type BerlinHomepageSection =
+  | BerlinHomepageResourcesSection
+  | BerlinHomepagePromotionSection
+  | BerlinHomepageLinkListSection
+  | BerlinHomepageFaqsSection;
+
+export interface SingleTypeBerlinHomepage extends StrapiBaseEntity {
+  publishedAt: string;
+  header?: BerlinHomepageHeader | null;
+  sections?: BerlinHomepageSection[];
+  seo?: StrapiSEO;
+}
+
 export interface SingleTypeHomepage {
   createdAt: string;
   updatedAt: string;
@@ -606,10 +683,11 @@ interface AccordionAccordion {
 
 export interface PageHeader {
   headline: string;
+  /** Markdown */
   subline?: string | null;
   image?: UploadedImage | null;
   imageLinkUrl?: string | null;
-  backgroundColor?: string | null;
+  backgroundColor?: Color | null;
 }
 
 export interface SingleTypeResourcesSearchPage {
@@ -646,6 +724,149 @@ export interface SingleTypePage extends StrapiBaseEntity {
   headline: string;
   slug: string;
   content: string;
+  publishedAt: string;
+  locale: string;
+  seo?: StrapiSEO;
+}
+
+export interface Color extends StrapiBaseEntity {
+  name: string;
+  hex: string;
+}
+
+export interface EditorialPageHeader {
+  id: number;
+  image?: UploadedImage | null;
+  /** Shown below the image and used as alt text fallback */
+  imageDescription?: string | null;
+  label?: string | null;
+  headline?: string | null;
+  /** Markdown */
+  subline?: string | null;
+  backgroundColor?: Color | null;
+}
+
+/** Phosphor icon names (without `ph-` prefix) for call to action buttons */
+export type CallToActionIcon =
+  | 'arrow-right'
+  | 'arrow-up-right'
+  | 'download-simple'
+  | 'envelope-simple'
+  | 'file-text'
+  | 'bank'
+  | 'selection'
+  | 'archive'
+  | 'certificate'
+  | 'student'
+  | 'trophy'
+  | 'calendar-dots'
+  | 'toolbox';
+
+export interface EditorialPageCallToAction {
+  id: number;
+  text: string;
+  url: string;
+  icon?: CallToActionIcon | null;
+  hint?: string | null;
+}
+
+export enum EditorialPageSectionComponent {
+  TEXT_SECTION = 'single-type-blocks.text-section',
+  FAQS = 'single-type-blocks.faqs',
+  COLLAPSIBLE_SECTION = 'single-type-blocks.collapsible-section',
+}
+
+/**
+ * Section layout on meta pages: "sidebar" shows intro and call to action of a
+ * text section in a left column, "fullWidth" spans the whole content width.
+ * Editorial pages ignore it.
+ */
+export type EditorialPageSectionLayout = 'sidebar' | 'fullWidth';
+
+export interface EditorialPageTextSection {
+  __component: EditorialPageSectionComponent.TEXT_SECTION;
+  id: number;
+  label?: string | null;
+  headline?: string | null;
+  intro?: string | null;
+  content?: string | null;
+  callToAction?: EditorialPageCallToAction | null;
+  /** Only used on full width sections of meta pages */
+  backgroundColor?: Color | null;
+  layout?: EditorialPageSectionLayout | null;
+}
+
+export interface EditorialPageFaqsSection {
+  __component: EditorialPageSectionComponent.FAQS;
+  id: number;
+  label?: string | null;
+  headline?: string | null;
+  faqs?: FAQ[];
+  backgroundColor?: Color | null;
+  callToAction?: EditorialPageCallToAction | null;
+  layout?: EditorialPageSectionLayout | null;
+}
+
+export interface EditorialPageCollapsibleSection {
+  __component: EditorialPageSectionComponent.COLLAPSIBLE_SECTION;
+  id: number;
+  title: string;
+  content?: string | null;
+  columns?: 'one' | 'two' | null;
+  defaultOpen?: boolean | null;
+  /** Only used on full width sections of meta pages */
+  backgroundColor?: Color | null;
+  layout?: EditorialPageSectionLayout | null;
+}
+
+export type EditorialPageSection =
+  | EditorialPageTextSection
+  | EditorialPageFaqsSection
+  | EditorialPageCollapsibleSection;
+
+export interface EditorialPage extends StrapiBaseEntity {
+  title: string;
+  slug: string;
+  header?: EditorialPageHeader | null;
+  sections?: EditorialPageSection[];
+  publishedAt: string;
+  locale: string;
+  seo?: StrapiSEO;
+}
+
+/** Phosphor icon names (without `ph-` prefix), only used for the generated topic cards */
+export type MetaPageIcon =
+  | 'file-text'
+  | 'calendar-dots'
+  | 'list-checks'
+  | 'handshake'
+  | 'heart'
+  | 'scales'
+  | 'shield-check'
+  | 'info'
+  | 'question'
+  | 'book-open'
+  | 'key'
+  | 'users';
+
+export interface MetaPageHeader {
+  id: number;
+  headline?: string | null;
+  /** Markdown */
+  subline?: string | null;
+  badge?: string | null;
+  callToAction?: EditorialPageCallToAction | null;
+  backgroundColor?: Color | null;
+}
+
+export interface MetaPage extends StrapiBaseEntity {
+  title: string;
+  slug: string;
+  icon?: MetaPageIcon | null;
+  /** Hides the page from the "Weitere Themen" cards on other meta pages */
+  hideInTopics?: boolean | null;
+  header?: MetaPageHeader | null;
+  sections?: EditorialPageSection[];
   publishedAt: string;
   locale: string;
   seo?: StrapiSEO;

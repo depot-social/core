@@ -1,6 +1,6 @@
 <template>
   <header
-    class="relative z-20 w-full h-[70px] flex flex-wrap items-center justify-between px-4 sm:px-6"
+    class="sticky top-0 z-20 w-full h-[70px] flex flex-wrap items-center justify-between px-4 sm:px-6 bg-white border-b border-default"
   >
     <NuxtLinkLocale :to="{ name: 'resources' }">
       <div class="flex items-center gap-2.5">
@@ -19,7 +19,7 @@
       </div>
     </NuxtLinkLocale>
 
-    <div class="flex items-center gap-5 ml-auto">
+    <div class="flex items-center gap-6 ml-auto">
       <NuxtLink
         to="https://engagiertes.berlin"
         class="hidden sm:block text-[16px] font-light no-underline"

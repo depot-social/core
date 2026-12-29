@@ -1,4 +1,9 @@
-import type { Resource, SingleTypePage } from '@depot/shared';
+import type {
+  Resource,
+  SingleTypePage,
+  EditorialPage,
+  MetaPage,
+} from '@depot/shared';
 
 const NUXT_LAYERS = process.env.NUXT_LAYERS ?? '';
 const extendNuxtLayers = NUXT_LAYERS.split(',').map((layer) => layer.trim());
@@ -66,14 +71,6 @@ export default defineNuxtConfig({
       },
     },
   },
-  nitro: {
-    routeRules: {
-      '/': {
-        redirect: resourceBasePath,
-      },
-    },
-  },
-
   hooks: {
     async 'prerender:routes'(ctx) {
       if (extendNuxtLayers.includes('./berlin-ausleihe')) {
@@ -87,6 +84,25 @@ export default defineNuxtConfig({
 
       for (const page of pageData as SingleTypePage[]) {
         ctx.routes.add(`/${page.slug}`);
+      }
+
+      // Add editorial pages
+      const { data: editorialPageData } = await fetch(
+        `${process.env.PUBLIC_STRAPI_URL}/api/editorial-pages`
+      ).then((res) => res.json());
+
+      for (const editorialPage of (editorialPageData ??
+        []) as EditorialPage[]) {
+        ctx.routes.add(`/${editorialPage.slug}`);
+      }
+
+      // Add meta pages
+      const { data: metaPageData } = await fetch(
+        `${process.env.PUBLIC_STRAPI_URL}/api/meta-pages`
+      ).then((res) => res.json());
+
+      for (const metaPage of (metaPageData ?? []) as MetaPage[]) {
+        ctx.routes.add(`/${metaPage.slug}`);
       }
 
       // Add resource pages

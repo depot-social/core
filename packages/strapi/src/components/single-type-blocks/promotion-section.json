@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_single_type_blocks_promotion_sections",
+  "info": {
+    "displayName": "PromotionSection",
+    "icon": "star",
+    "description": "Colored teaser section with headline, text, button and illustration"
+  },
+  "options": {},
+  "attributes": {
+    "headline": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "backgroundColor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
+    },
+    "callToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    }
+  }
+}

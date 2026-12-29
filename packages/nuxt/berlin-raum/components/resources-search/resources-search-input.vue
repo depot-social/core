@@ -30,10 +30,10 @@
     </svg>
 
     <button
+      v-if="query.length >= 1"
       class="absolute top-1/2 translate-y-[-50%] right-4 text-xl text-gray-800"
       type="button"
       @click="onResetSearch()"
-      v-if="query.length >= 1"
     >
       &times;
     </button>
@@ -46,9 +46,11 @@ import { ref, watch } from 'vue';
 
 interface Props {
   query: string;
+  /** "outline": white field with grey border (homepage) */
+  variant?: 'default' | 'outline';
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { variant: 'default' });
 const emit = defineEmits<{
   (e: 'change-query', value: string): void;
   (e: 'focus'): void;
@@ -78,3 +80,11 @@ const onResetSearch = () => {
   emit('change-query', '');
 };
 </script>
+
+<style scoped>
+@reference '../../assets/css/main.css';
+
+.resources-search-input {
+  @apply rounded-lg transition-all w-full h-full lg:pr-10 text-left hover:placeholder:text-gray-800 font-medium text-lg pl-14 outline-none border-2 border-[#9B9B9B] bg-white;
+}
+</style>

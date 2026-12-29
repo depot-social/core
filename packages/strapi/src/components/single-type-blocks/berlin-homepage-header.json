@@ -1,0 +1,68 @@
+{
+  "collectionName": "components_single_type_blocks_berlin_homepage_headers",
+  "info": {
+    "displayName": "BerlinHomepageHeader",
+    "icon": "picture",
+    "description": "Header for the Berlin homepage: image, optional label, headline, subline, background color and two teaser columns (headline, text, button, text link)"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageDescription": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "text",
+      "required": true
+    },
+    "subline": {
+      "type": "text"
+    },
+    "backgroundColor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::color.color"
+    },
+    "teaserOneHeadline": {
+      "type": "string"
+    },
+    "teaserOneText": {
+      "type": "text"
+    },
+    "teaserOneCallToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    },
+    "teaserOneLink": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    },
+    "teaserTwoHeadline": {
+      "type": "string"
+    },
+    "teaserTwoText": {
+      "type": "text"
+    },
+    "teaserTwoCallToAction": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    },
+    "teaserTwoLink": {
+      "type": "component",
+      "component": "single-type-blocks.call-to-action",
+      "repeatable": false
+    }
+  }
+}

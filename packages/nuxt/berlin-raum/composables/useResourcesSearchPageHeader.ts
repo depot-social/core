@@ -14,7 +14,7 @@ export const useResourcesSearchPageHeader =
         'resources-search-page',
         {
           populate: {
-            header: { populate: ['image'] },
+            header: { populate: ['image', 'backgroundColor'] },
           },
         }
       );
